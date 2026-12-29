@@ -25,6 +25,9 @@ a{color:inherit}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 header,.projet,footer{padding-inline:max(5vw,16px)}
 header{padding-block:clamp(28px,4vw,56px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 48px;align-items:end}
+.intro{display:grid;gap:16px;justify-items:start}
+select{font:inherit;font-weight:700;color:#fff;background:#17151a;border:0;border-radius:10px;min-height:48px;padding:8px 14px;cursor:pointer}
+[hidden]{display:none}
 .mur{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
 .mur a:first-child{grid-column:span 2;grid-row:span 2}
 .mur a{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;text-decoration:none}
@@ -57,84 +60,86 @@ footer a{display:inline-block;padding-block:8px}
 </head>
 <body>
 <header>
- <h1>Naiker03, jeux et logiciels</h1>
- <p>Je fais des jeux, des logiciels Windows et des sites web. Trois projets sont déjà en ligne, les autres sont en cours.</p>
+ <h1 data-t="titre">Naiker03, jeux et logiciels</h1>
+ <div class="intro"><p data-t="intro">Je fais des jeux, des logiciels Windows et des sites web. Trois projets sont déjà en ligne, les autres sont en cours.</p>
+  <select id="langue" data-label="langue" aria-label="Langue" hidden></select></div>
 </header>
 <main>
-<nav class="mur" aria-label="Projets">
+<nav class="mur" data-label="projets" aria-label="Projets">
  <a href="#navigateur-jeux"><img src="img/navigateur.webp" alt="" width="1280" height="720"><span>Navigateur Jeux</span></a>
  <a href="#bizim-bakkal"><img src="img/bakkal-titre.webp" alt="" width="1280" height="720"><span>Bizim Bakkal 3D</span></a>
  <a href="#bizim-bakkal-2d"><img src="img/bakkal-2d-titre.webp" alt="" width="1280" height="720"><span>Bizim Bakkal 2D</span></a>
  <a href="#debout-la-ruche"><img src="img/ruche-accueil.webp" alt="" width="1280" height="720"><span>Debout la ruche</span></a>
  <a href="#lector-film"><img src="img/lecteur.webp" alt="" width="680" height="510"><span>Lector Film</span></a>
- <a href="#top-force"><img src="img/topforce.webp" alt="" width="586" height="586"><span>Carte Top Force</span></a>
- <a href="#zombies"><img src="img/zombies.webp" alt="" width="1014" height="550"><span>FPS zombies</span></a>
+ <a href="#top-force"><img src="img/topforce.webp" alt="" width="586" height="586"><span data-t="nTop">Carte Top Force</span></a>
+ <a href="#zombies"><img src="img/zombies.webp" alt="" width="1014" height="550"><span data-t="nZombies">FPS zombies</span></a>
 </nav>
 
 <section class="projet" id="navigateur-jeux" style="--fond:#2b3a8c;--texte:#fff;--bouton:#fff;--sur:#17151a"><div>
- <div class="vue"><img src="img/navigateur.webp" width="1280" height="720" loading="lazy" alt="Accueil du navigateur avec la barre d'adresse et les réglages"></div>
+ <div class="vue"><img src="img/navigateur.webp" width="1280" height="720" loading="lazy" data-alt="aNav" alt="Accueil du navigateur avec la barre d'adresse et les réglages"></div>
  <div class="texte"><h2>Navigateur Jeux</h2>
-  <p>Un navigateur Windows réservé aux jeux web. Il baisse la résolution tout seul quand un jeu rame, affiche les images par seconde et bloque les pubs.</p>
+  <p data-t="nav1">Un navigateur Windows réservé aux jeux web. Il baisse la résolution tout seul quand un jeu rame, affiche les images par seconde et bloque les pubs.</p>
   <p class="info">JavaScript, Electron</p>
-  <p>Fait pour mon usage, pas de version à télécharger.</p></div>
+  <p data-t="nav2">Fait pour mon usage, pas de version à télécharger.</p></div>
 </div></section>
 
 <section class="projet" id="bizim-bakkal" style="--fond:#b3211a;--texte:#fff;--bouton:#ffd24a;--sur:#17151a"><div>
- <div class="vue"><img src="img/bakkal.webp" width="1280" height="720" loading="lazy" alt="À la caisse, deux clients attendent devant leurs articles posés sur le comptoir">
-  <div class="duo"><img src="img/bakkal-rayons.webp" width="1280" height="720" loading="lazy" alt="Étagères et vitrine réfrigérée remplies de produits avec leurs prix"><img src="img/bakkal-titre.webp" width="1280" height="720" loading="lazy" alt="Écran titre devant la façade de l'épicerie"></div></div>
+ <div class="vue"><img src="img/bakkal.webp" width="1280" height="720" loading="lazy" data-alt="aB1" alt="À la caisse, deux clients attendent devant leurs articles posés sur le comptoir">
+  <div class="duo"><img src="img/bakkal-rayons.webp" width="1280" height="720" loading="lazy" data-alt="aB2" alt="Étagères et vitrine réfrigérée remplies de produits avec leurs prix"><img src="img/bakkal-titre.webp" width="1280" height="720" loading="lazy" data-alt="aB3" alt="Écran titre devant la façade de l'épicerie"></div></div>
  <div class="texte"><h2>Bizim Bakkal 3D</h2>
-  <p>Tu reprends une épicerie de quartier à Istanbul. Place tes meubles, range les articles, sers les clients, rends la monnaie et tiens 28 jours.</p>
-  <p>Jeu en 3D à la première personne, en français et en turc. Il se joue sur ordinateur, au clavier et à la souris.</p>
+  <p data-t="b3d1">Tu reprends une épicerie de quartier à Istanbul. Place tes meubles, range les articles, sers les clients, rends la monnaie et tiens 28 jours.</p>
+  <p data-t="b3d2">Jeu en 3D à la première personne, en français et en turc. Il se joue sur ordinateur, au clavier et à la souris.</p>
   <p class="info">JavaScript, Three.js</p>
-  <div class="liens"><a href="https://naiker03.github.io/bizim-bakkal-3d/">Jouer</a><a href="https://github.com/Naiker03/bizim-bakkal-3d">Code de Bizim Bakkal</a></div></div>
+  <div class="liens"><a href="https://naiker03.github.io/bizim-bakkal-3d/" data-t="jouer">Jouer</a><a href="https://github.com/Naiker03/bizim-bakkal-3d" data-t="codeBakkal">Code de Bizim Bakkal</a></div></div>
 </div></section>
 
 <section class="projet" id="bizim-bakkal-2d" style="--fond:#ffc72e;--texte:#17151a;--bouton:#17151a;--sur:#fff"><div>
- <div class="vue"><img src="img/bakkal-2d.webp" width="1280" height="720" loading="lazy" alt="Une cliente au comptoir le soir, les étagères de produits à droite">
-  <div class="duo"><img src="img/bakkal-2d-titre.webp" width="1280" height="720" loading="lazy" alt="Écran titre avec la vitrine de l'épicerie"><img src="img/bakkal-2d-soir.webp" width="1280" height="720" loading="lazy" alt="Une file de clients un jour de fête"></div></div>
+ <div class="vue"><img src="img/bakkal-2d.webp" width="1280" height="720" loading="lazy" data-alt="aD1" alt="Une cliente au comptoir le soir, les étagères de produits à droite">
+  <div class="duo"><img src="img/bakkal-2d-titre.webp" width="1280" height="720" loading="lazy" data-alt="aD2" alt="Écran titre avec la vitrine de l'épicerie"><img src="img/bakkal-2d-soir.webp" width="1280" height="720" loading="lazy" data-alt="aD3" alt="Une file de clients un jour de fête"></div></div>
  <div class="texte"><h2>Bizim Bakkal 2D</h2>
-  <p>La même épicerie d'Istanbul, dessinée et vue depuis le comptoir. Commande au grossiste, sers les clients, rends la monnaie, note les crédits au carnet et améliore ta boutique pendant 28 jours.</p>
-  <p>En français et en turc.</p>
+  <p data-t="b2d1">La même épicerie d'Istanbul, dessinée et vue depuis le comptoir. Commande au grossiste, sers les clients, rends la monnaie, note les crédits au carnet et améliore ta boutique pendant 28 jours.</p>
+  <p data-t="b2d2">En français et en turc.</p>
   <p class="info">JavaScript</p>
-  <p>Jeu simple et rapide à prendre en main. Une version smartphone est envisagée.</p></div>
+  <p data-t="b2d3">Jeu simple et rapide à prendre en main. Version Android en préparation.</p></div>
 </div></section>
 
 <section class="projet" id="debout-la-ruche" style="--fond:#0e3a49;--texte:#fff;--bouton:#ffc72e;--sur:#17151a"><div>
- <div class="vue"><img src="img/ruche.webp" width="1280" height="720" loading="lazy" alt="Grille d'hexagones avec des abeilles trouvées et des indices chiffrés">
-  <div class="duo"><img src="img/ruche-accueil.webp" width="1280" height="720" loading="lazy" alt="Menu d'accueil de Debout la ruche"><img src="img/ruche-23.webp" width="1280" height="720" loading="lazy" alt="Le niveau 23 en cours de partie"></div></div>
+ <div class="vue"><img src="img/ruche.webp" width="1280" height="720" loading="lazy" data-alt="aR1" alt="Grille d'hexagones avec des abeilles trouvées et des indices chiffrés">
+  <div class="duo"><img src="img/ruche-accueil.webp" width="1280" height="720" loading="lazy" data-alt="aR2" alt="Menu d'accueil de Debout la ruche"><img src="img/ruche-23.webp" width="1280" height="720" loading="lazy" data-alt="aR3" alt="Le niveau 23 en cours de partie"></div></div>
  <div class="texte"><h2>Debout la ruche</h2>
-  <p>Un jeu de logique sur des hexagones : les chiffres disent où dorment les abeilles, à toi de toutes les trouver.</p>
-  <p>90 niveaux, des grilles au hasard en quatre difficultés, et six langues.</p>
+  <p data-t="ruche1">Un jeu de logique sur des hexagones : les chiffres disent où dorment les abeilles, à toi de toutes les trouver.</p>
+  <p data-t="ruche2">90 niveaux, des grilles au hasard en quatre difficultés, et six langues.</p>
   <p class="info">JavaScript, Electron, Capacitor</p>
-  <p>Versions Windows et Android en préparation, pas encore disponibles.</p></div>
+  <p data-t="ruche3">Versions Windows et Android en préparation, pas encore disponibles.</p></div>
 </div></section>
 
 <section class="projet" id="lector-film" style="--fond:#ff8a00;--texte:#17151a;--bouton:#17151a;--sur:#fff"><div>
- <div class="vue"><img src="img/lecteur.webp" width="680" height="510" loading="lazy" alt="Illustration du lecteur vidéo avec ses modes d'image et la télécommande sur téléphone"></div>
+ <div class="vue"><img src="img/lecteur.webp" width="680" height="510" loading="lazy" data-alt="aL" alt="Illustration du lecteur vidéo avec ses modes d'image et la télécommande sur téléphone"></div>
  <div class="texte"><h2>Lector Film</h2>
-  <p>Un lecteur vidéo léger pour Windows 10 et 11. Il lit la 4K HDR et envoie un film vers le téléphone avec un simple QR code. Le téléphone sert aussi de télécommande.</p>
-  <p>Gratuit, code ouvert, 16 langues.</p>
+  <p data-t="lector1">Un lecteur vidéo léger pour Windows 10 et 11. Il lit la 4K HDR et envoie un film vers le téléphone avec un simple QR code. Le téléphone sert aussi de télécommande.</p>
+  <p data-t="lector2">Gratuit, code ouvert, 16 langues.</p>
   <p class="info">C#, mpv</p>
-  <div class="liens"><a href="https://naiker03.github.io/lecteur-film/">Télécharger</a><a href="https://github.com/Naiker03/lecteur-film">Code de Lector Film</a></div></div>
+  <div class="liens"><a href="https://naiker03.github.io/lecteur-film/" data-t="telecharger">Télécharger</a><a href="https://github.com/Naiker03/lecteur-film" data-t="codeLector">Code de Lector Film</a></div></div>
 </div></section>
 
 <section class="projet" id="top-force" style="--fond:#0b6242;--texte:#fff;--bouton:#fff;--sur:#0b4a33"><div>
- <div class="vue"><img src="img/topforce.webp" width="586" height="586" loading="lazy" alt="Carte du serveur 28, chaque point bleu est une base"></div>
- <div class="texte"><h2>Carte Top Force</h2>
-  <p>Un site pour retrouver n'importe quelle base du serveur 28 du jeu Top Force, par pseudo ou par alliance. Il montre aussi les fêtes en cours et leur temps restant.</p>
-  <p>8 836 bases au relevé du 29 décembre 2026. En français et en anglais. Site non officiel.</p>
-  <p class="info">JavaScript, relevé automatique de la carte</p>
-  <div class="liens"><a href="https://naiker03.github.io/fetes-top-force/">Ouvrir la carte</a><a href="https://github.com/Naiker03/fetes-top-force">Code de la carte</a></div></div>
+ <div class="vue"><img src="img/topforce.webp" width="586" height="586" loading="lazy" data-alt="aT" alt="Carte du serveur 28, chaque point bleu est une base"></div>
+ <div class="texte"><h2 data-t="nTop">Carte Top Force</h2>
+  <p data-t="top1">Un site pour retrouver n'importe quelle base du serveur 28 du jeu Top Force, par pseudo ou par alliance. Il montre aussi les fêtes en cours et leur temps restant.</p>
+  <p data-t="top2">8 836 bases au relevé du 29 décembre 2026. En français et en anglais. Site non officiel.</p>
+  <p class="info" data-t="topTech">JavaScript, relevé automatique de la carte</p>
+  <div class="liens"><a href="https://naiker03.github.io/fetes-top-force/" data-t="ouvrir">Ouvrir la carte</a><a href="https://github.com/Naiker03/fetes-top-force" data-t="codeTop">Code de la carte</a></div></div>
 </div></section>
 
 <section class="projet" id="zombies" style="--fond:#e9e6e1;--texte:#17151a;--bouton:#17151a;--sur:#fff"><div>
- <div class="vue"><img src="img/zombies.webp" width="1014" height="550" loading="lazy" alt="Prototype : un personnage vert s'approche dans un niveau de test"></div>
- <div class="texte"><h2>FPS zombies</h2>
-  <p>Un jeu de survie à la première personne : des vagues de zombies te poursuivent et attaquent au corps à corps.</p>
+ <div class="vue"><img src="img/zombies.webp" width="1014" height="550" loading="lazy" data-alt="aZ" alt="Prototype : un personnage vert s'approche dans un niveau de test"></div>
+ <div class="texte"><h2 data-t="nZombies">FPS zombies</h2>
+  <p data-t="zom1">Un jeu de survie à la première personne : des vagues de zombies te poursuivent et attaquent au corps à corps.</p>
   <p class="info">C++, Unreal Engine 5.9</p>
-  <p>Prototype en cours, avec un niveau et des personnages de test. Le titre est provisoire.</p></div>
+  <p data-t="zom2">Prototype en cours, avec un niveau et des personnages de test. Le titre est provisoire.</p></div>
 </div></section>
 </main>
-<footer><span>Naiker03</span><a href="https://github.com/Naiker03">Mon profil GitHub</a></footer>
+<footer><span>Naiker03</span><a href="https://github.com/Naiker03" data-t="profil">Mon profil GitHub</a></footer>
+<script src="langues.js"></script>
 </body>
 </html>

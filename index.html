@@ -25,7 +25,8 @@ a{color:inherit}
 :focus-visible{outline:3px solid currentColor;outline-offset:3px}
 header,.projet,footer{padding-inline:max(5vw,16px)}
 header{padding-block:clamp(28px,4vw,56px);display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:20px 48px;align-items:end}
-.mur{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}
+.mur{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.mur a:first-child{grid-column:span 2;grid-row:span 2}
 .mur a{position:relative;display:block;aspect-ratio:16/9;overflow:hidden;text-decoration:none}
 .mur img{height:100%;object-fit:cover}
 .mur span{position:absolute;left:0;bottom:0;background:#17151a;color:#fff;font-weight:700;padding:8px 14px;line-height:1.25}
@@ -49,6 +50,7 @@ footer a{display:inline-block;padding-block:8px}
  header,.projet>div,.projet:nth-of-type(even)>div{grid-template-columns:minmax(0,1fr)}
  .projet:nth-of-type(even) .vue{order:0}
  .mur{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mur a:first-child{grid-row:auto}
  .mur span{font-size:14px;padding:6px 10px}
 }
 </style>
@@ -61,6 +63,7 @@ footer a{display:inline-block;padding-block:8px}
 <main>
 <nav class="mur" aria-label="Projets">
  <a href="#bizim-bakkal"><img src="img/bakkal-titre.webp" alt="" width="1280" height="720"><span>Bizim Bakkal 3D</span></a>
+ <a href="#bizim-bakkal-2d"><img src="img/bakkal-2d-titre.webp" alt="" width="1280" height="720"><span>Bizim Bakkal 2D</span></a>
  <a href="#debout-la-ruche"><img src="img/ruche-accueil.webp" alt="" width="1280" height="720"><span>Debout la ruche</span></a>
  <a href="#lector-film"><img src="img/lecteur.webp" alt="" width="680" height="510"><span>Lector Film</span></a>
  <a href="#top-force"><img src="img/topforce.webp" alt="" width="586" height="586"><span>Carte Top Force</span></a>
@@ -76,6 +79,16 @@ footer a{display:inline-block;padding-block:8px}
   <p>Jeu en 3D à la première personne, en français et en turc. Il se joue sur ordinateur, au clavier et à la souris.</p>
   <p class="info">JavaScript, Three.js</p>
   <div class="liens"><a href="https://naiker03.github.io/bizim-bakkal-3d/">Jouer</a><a href="https://github.com/Naiker03/bizim-bakkal-3d">Code de Bizim Bakkal</a></div></div>
+</div></section>
+
+<section class="projet" id="bizim-bakkal-2d" style="--fond:#ffc72e;--texte:#17151a;--bouton:#17151a;--sur:#fff"><div>
+ <div class="vue"><img src="img/bakkal-2d.webp" width="1280" height="720" loading="lazy" alt="Une cliente au comptoir le soir, les étagères de produits à droite">
+  <div class="duo"><img src="img/bakkal-2d-titre.webp" width="1280" height="720" loading="lazy" alt="Écran titre avec la vitrine de l'épicerie"><img src="img/bakkal-2d-soir.webp" width="1280" height="720" loading="lazy" alt="Une file de clients un jour de fête"></div></div>
+ <div class="texte"><h2>Bizim Bakkal 2D</h2>
+  <p>La même épicerie d'Istanbul, dessinée et vue depuis le comptoir. Commande au grossiste, sers les clients, rends la monnaie, note les crédits au carnet et améliore ta boutique pendant 28 jours.</p>
+  <p>En français et en turc.</p>
+  <p class="info">JavaScript</p>
+  <p>Jeu simple et rapide à prendre en main. Une version smartphone est envisagée.</p></div>
 </div></section>
 
 <section class="projet" id="debout-la-ruche" style="--fond:#0e3a49;--texte:#fff;--bouton:#ffc72e;--sur:#17151a"><div>

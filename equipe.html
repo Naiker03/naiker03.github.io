@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NaikeR, jeux d'équipe</title>
+<meta name="description" data-m="metaE" content="Les jeux que NaikeR crée avec son équipe.">
+<meta property="og:title" content="NaikeR, jeux d'équipe">
+<meta property="og:description" content="Une épicerie d'Istanbul en 2D et en 3D, et des singes dans une forêt libre.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://naiker03.github.io/equipe.html">
+<meta property="og:image" content="https://naiker03.github.io/img/bakkal.webp">
+<link rel="icon" href="icone.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+ <nav class="pages" data-label="pages" aria-label="Pages"><a href="./" data-t="solo">Projets solo</a><a href="equipe.html" aria-current="page" data-t="equipe">Projets d'équipe</a></nav>
+ <h1 data-t="titreE">NaikeR, jeux d'équipe</h1>
+ <div class="intro"><p data-t="introE">Les jeux que je fais avec mon équipe. Les trois se jouent directement dans le navigateur.</p>
+  <select id="langue" data-label="langue" aria-label="Langue" hidden></select></div>
+</header>
+<main>
+<nav class="mur" data-label="projets" aria-label="Projets">
+ <a href="#bizim-bakkal"><img src="img/bakkal-titre.webp" alt="" width="1280" height="720"><span>Bizim Bakkal 3D</span></a>
+ <a href="#bizim-bakkal-2d"><img src="img/bakkal-2d-titre.webp" alt="" width="1280" height="720"><span>Bizim Bakkal 2D</span></a>
+ <a href="#apes-strong-together"><img src="img/singe-titre.webp" alt="" width="1280" height="720"><span>Apes Strong Together</span></a>
+</nav>
+
+<section class="projet" id="bizim-bakkal" style="--fond:#b3211a;--texte:#fff;--bouton:#ffd24a;--sur:#17151a"><div>
+ <div class="vue"><img src="img/bakkal.webp" width="1280" height="720" loading="lazy" data-alt="aB1" alt="À la caisse, deux clients attendent devant leurs articles posés sur le comptoir">
+  <div class="duo"><img src="img/bakkal-rayons.webp" width="1280" height="720" loading="lazy" data-alt="aB2" alt="Étagères et vitrine réfrigérée remplies de produits avec leurs prix"><img src="img/bakkal-titre.webp" width="1280" height="720" loading="lazy" data-alt="aB3" alt="Écran titre devant la façade de l'épicerie"></div></div>
+ <div class="texte"><h2>Bizim Bakkal 3D</h2>
+  <p data-t="b3d1">Tu reprends une épicerie de quartier à Istanbul. Place tes meubles, range les articles, sers les clients, rends la monnaie et tiens 28 jours.</p>
+  <p data-t="b3d2">Jeu en 3D à la première personne, en français et en turc. Il se joue sur ordinateur, au clavier et à la souris.</p>
+  <p class="info">JavaScript, Three.js</p>
+  <div class="liens"><a href="https://naiker03.github.io/bizim-bakkal-3d/" data-t="jouer">Jouer</a><a href="https://github.com/Naiker03/bizim-bakkal-3d" data-t="codeBakkal">Code de Bizim Bakkal</a></div></div>
+</div></section>
+
+<section class="projet" id="bizim-bakkal-2d" style="--fond:#ffc72e;--texte:#17151a;--bouton:#17151a;--sur:#fff"><div>
+ <div class="vue"><img src="img/bakkal-2d.webp" width="1280" height="720" loading="lazy" data-alt="aD1" alt="Une cliente au comptoir le soir, les étagères de produits à droite">
+  <div class="duo"><img src="img/bakkal-2d-titre.webp" width="1280" height="720" loading="lazy" data-alt="aD2" alt="Écran titre avec la vitrine de l'épicerie"><img src="img/bakkal-2d-soir.webp" width="1280" height="720" loading="lazy" data-alt="aD3" alt="Une file de clients un jour de fête"></div></div>
+ <div class="texte"><h2>Bizim Bakkal 2D</h2>
+  <p data-t="b2d1">La même épicerie d'Istanbul, dessinée et vue depuis le comptoir. Commande au grossiste, sers les clients, rends la monnaie, note les crédits au carnet et améliore ta boutique pendant 28 jours.</p>
+  <p data-t="b2d2">Sur ordinateur et téléphone, en français, en turc et en anglais.</p>
+  <p class="info">JavaScript</p>
+  <p data-t="b2d3">Jeu simple et rapide à prendre en main. Version Android en préparation.</p>
+  <div class="liens"><a href="https://naiker03.github.io/bizim-bakkal-2d/" data-t="jouer">Jouer</a></div></div>
+</div></section>
+
+<section class="projet" id="apes-strong-together" style="--fond:#1f5a2e;--texte:#fff;--bouton:#ffd24a;--sur:#17151a"><div>
+ <div class="vue"><img src="img/singe.webp" width="1280" height="720" loading="lazy" data-alt="aS1" alt="Le singe bondit au-dessus de la forêt, une rivière en contrebas">
+  <div class="duo"><img src="img/singe-titre.webp" width="1280" height="720" loading="lazy" data-alt="aS2" alt="Écran titre avec le singe debout dans l'herbe"><img src="img/singe-combat.webp" width="1280" height="720" loading="lazy" data-alt="aS3" alt="Mode combat : un robot touché par la Mitrabanane"></div></div>
+ <div class="texte"><h2>Apes Strong Together</h2>
+  <p data-t="singe1">Un singe dans une grande forêt en 3D. Grimpe aux arbres, bondis de branche en branche, balance-toi aux lianes et cherche les bananes.</p>
+  <p data-t="singe2">Balade libre ou mode combat à la première personne avec des armes-bananes, seul contre des robots ou en ligne jusqu'à 8.</p>
+  <p data-t="singe3">Sur ordinateur et téléphone, en français, en turc et en anglais.</p>
+  <p class="info">JavaScript, Three.js, PeerJS</p>
+  <div class="liens"><a href="https://naiker03.github.io/apes-strong-together/" data-t="jouer">Jouer</a><a href="https://github.com/Naiker03/apes-strong-together" data-t="codeSinge">Code d'Apes Strong Together</a></div></div>
+</div></section>
+</main>
+<footer><span>NaikeR</span><a href="https://github.com/Naiker03" data-t="profil">Mon profil GitHub</a></footer>
+<script src="langues.js"></script>
+</body>
+</html>

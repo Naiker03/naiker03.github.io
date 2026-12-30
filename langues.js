@@ -115,15 +115,16 @@ fr:{
  aS2:"Écran titre avec le singe debout dans l'herbe",
  aS3:"Mode combat : un robot touché par la Mitrabanane",
  rgbDl:"Télécharger RGB PC",
- gratuitR:"Gratuit, pour Windows 10 et 11",
+ gratuitR:"Gratuit, pour Windows 10 et 11, surtout avec du matériel Corsair",
  f6t:"Toujours à jour",
  f6:"Une nouvelle version sort ? RGB PC vous prévient, vérifie le fichier et l'installe en un clic.",
  dlT:"Allumez votre PC",
  dl1:"Téléchargez RGB PC et ouvrez l'installateur. Aucun droit administrateur n'est demandé.",
  dl2:"Windows affiche « Windows a protégé votre ordinateur » ? Cliquez sur « Informations complémentaires », puis « Exécuter quand même ». Le programme n'a pas de signature payante.",
- dl3:"Cliquez sur « Installer ». Vos appareils apparaissent, il ne reste qu'à choisir une couleur.",
+ dl3:"Cliquez sur « Installer ». RGB PC montre les appareils qu'il peut régler, il ne reste qu'à choisir une couleur.",
  dlNotes:"Versions et empreintes SHA‑256",
- legalR:"RGB PC ne vous suit pas : il lit seulement le numéro de la dernière version sur ce site. Il est fourni sans garantie, et n'est ni édité ni approuvé par Corsair, ASRock ou MSI."
+ legalR:"RGB PC ne vous suit pas : il lit seulement le numéro de la dernière version sur ce site. Il est fourni sans garantie, et n'est ni édité ni approuvé par Corsair, ASRock ou MSI.",
+ compatI:"Un doute ? RGB PC analyse votre PC au lancement et vous dit ce qu'il peut régler."
 },
 en:{
  titre:"NaikeR, free games and software",
@@ -238,15 +239,16 @@ en:{
  aS2:"Title screen with the monkey standing in the grass",
  aS3:"Combat mode: a bot hit by the banana machine gun",
  rgbDl:"Download RGB PC",
- gratuitR:"Free, for Windows 10 and 11",
+ gratuitR:"Free, for Windows 10 and 11, mainly with Corsair hardware",
  f6t:"Always up to date",
  f6:"New version out? RGB PC lets you know, checks the file and installs it in one click.",
  dlT:"Light up your PC",
  dl1:"Download RGB PC and open the installer. No administrator rights are needed.",
  dl2:"Windows shows “Windows protected your PC”? Click “More info”, then “Run anyway”. The program has no paid signature.",
- dl3:"Click “Install”. Your devices appear, and all that is left is to pick a colour.",
+ dl3:"Click “Install”. RGB PC shows the devices it can control, and all that is left is to pick a colour.",
  dlNotes:"Versions and SHA‑256 checksums",
- legalR:"RGB PC does not track you: it only reads the latest version number from this site. It comes without warranty, and is not made or endorsed by Corsair, ASRock or MSI."
+ legalR:"RGB PC does not track you: it only reads the latest version number from this site. It comes without warranty, and is not made or endorsed by Corsair, ASRock or MSI.",
+ compatI:"Not sure? RGB PC scans your PC at start-up and tells you what it can control."
 },
 tr:{
  titre:"NaikeR, ücretsiz oyunlar ve yazılımlar",
@@ -361,15 +363,16 @@ tr:{
  aS2:"Çimenlerde duran maymunla açılış ekranı",
  aS3:"Savaş modu: muz makineliyle vurulan bir robot",
  rgbDl:"RGB PC'yi indir",
- gratuitR:"Ücretsiz, Windows 10 ve 11 için",
+ gratuitR:"Ücretsiz, Windows 10 ve 11 için, özellikle Corsair donanımıyla",
  f6t:"Her zaman güncel",
  f6:"Yeni sürüm mü çıktı? RGB PC haber verir, dosyayı denetler ve tek tıkla kurar.",
  dlT:"Bilgisayarınızı ışıklandırın",
  dl1:"RGB PC'yi indirin ve kurulum dosyasını açın. Yönetici izni gerekmez.",
  dl2:"Windows “Windows bilgisayarınızı korudu” mu diyor? “Ek bilgi”ye, sonra “Yine de çalıştır”a tıklayın. Programın ücretli imzası yoktur.",
- dl3:"“Kur” düğmesine tıklayın. Cihazlarınız görünür, geriye yalnızca renk seçmek kalır.",
+ dl3:"“Kur” düğmesine tıklayın. RGB PC ayarlayabildiği cihazları gösterir, geriye yalnızca renk seçmek kalır.",
  dlNotes:"Sürümler ve SHA‑256 özetleri",
- legalR:"RGB PC sizi izlemez: bu siteden yalnızca son sürüm numarasını okur. Garanti verilmez; Corsair, ASRock veya MSI tarafından yapılmamış ve onaylanmamıştır."
+ legalR:"RGB PC sizi izlemez: bu siteden yalnızca son sürüm numarasını okur. Garanti verilmez; Corsair, ASRock veya MSI tarafından yapılmamış ve onaylanmamıştır.",
+ compatI:"Emin değil misiniz? RGB PC açılışta bilgisayarınızı tarar ve neleri ayarlayabildiğini söyler."
 },
 nl:{
  titre:"NaikeR, gratis games en software",
@@ -484,15 +487,16 @@ nl:{
  aS2:"Titelscherm met de aap in het gras",
  aS3:"Gevechtsmodus: een bot geraakt door het bananenmachinegeweer",
  rgbDl:"RGB PC downloaden",
- gratuitR:"Gratis, voor Windows 10 en 11",
+ gratuitR:"Gratis, voor Windows 10 en 11, vooral met Corsair-hardware",
  f6t:"Altijd bijgewerkt",
  f6:"Nieuwe versie? RGB PC laat het weten, controleert het bestand en installeert het met één klik.",
  dlT:"Zet uw pc in het licht",
  dl1:"Download RGB PC en open het installatieprogramma. Beheerdersrechten zijn niet nodig.",
  dl2:"Toont Windows ‘Uw pc is door Windows beveiligd’? Klik op ‘Meer informatie’ en dan op ‘Toch uitvoeren’. Het programma heeft geen betaalde handtekening.",
- dl3:"Klik op ‘Installeren’. Uw apparaten verschijnen en u hoeft alleen nog een kleur te kiezen.",
+ dl3:"Klik op ‘Installeren’. RGB PC toont de apparaten die het kan regelen, u hoeft alleen nog een kleur te kiezen.",
  dlNotes:"Versies en SHA‑256-controlesommen",
- legalR:"RGB PC volgt u niet: het leest alleen het nummer van de laatste versie op deze site. Het wordt zonder garantie geleverd en is niet gemaakt of goedgekeurd door Corsair, ASRock of MSI."
+ legalR:"RGB PC volgt u niet: het leest alleen het nummer van de laatste versie op deze site. Het wordt zonder garantie geleverd en is niet gemaakt of goedgekeurd door Corsair, ASRock of MSI.",
+ compatI:"Twijfelt u? RGB PC scant uw pc bij het starten en zegt wat het kan regelen."
 },
 de:{
  titre:"NaikeR, kostenlose Spiele und Software",
@@ -607,15 +611,16 @@ de:{
  aS2:"Titelbild mit dem Affen im Gras",
  aS3:"Kampfmodus: Ein Bot wird vom Bananen-Maschinengewehr getroffen",
  rgbDl:"RGB PC herunterladen",
- gratuitR:"Kostenlos, für Windows 10 und 11",
+ gratuitR:"Kostenlos, für Windows 10 und 11, vor allem mit Corsair-Hardware",
  f6t:"Immer aktuell",
  f6:"Neue Version? RGB PC meldet sich, prüft die Datei und installiert sie mit einem Klick.",
  dlT:"Bringen Sie Ihren PC zum Leuchten",
  dl1:"Laden Sie RGB PC herunter und öffnen Sie das Installationsprogramm. Administratorrechte sind nicht nötig.",
  dl2:"Windows zeigt „Der Computer wurde durch Windows geschützt“? Klicken Sie auf „Weitere Informationen“ und dann auf „Trotzdem ausführen“. Das Programm hat keine kostenpflichtige Signatur.",
- dl3:"Klicken Sie auf „Installieren“. Ihre Geräte erscheinen, und Sie müssen nur noch eine Farbe wählen.",
+ dl3:"Klicken Sie auf „Installieren“. RGB PC zeigt die Geräte, die es steuern kann, und Sie müssen nur noch eine Farbe wählen.",
  dlNotes:"Versionen und SHA‑256-Prüfsummen",
- legalR:"RGB PC verfolgt Sie nicht: Es liest nur die Nummer der neuesten Version von dieser Website. Es wird ohne Garantie bereitgestellt und ist weder von Corsair, ASRock oder MSI entwickelt noch von ihnen freigegeben."
+ legalR:"RGB PC verfolgt Sie nicht: Es liest nur die Nummer der neuesten Version von dieser Website. Es wird ohne Garantie bereitgestellt und ist weder von Corsair, ASRock oder MSI entwickelt noch von ihnen freigegeben.",
+ compatI:"Unsicher? RGB PC untersucht Ihren PC beim Start und sagt Ihnen, was es steuern kann."
 },
 es:{
  titre:"NaikeR, juegos y programas gratis",
@@ -730,15 +735,16 @@ es:{
  aS2:"Pantalla de título con el mono de pie en la hierba",
  aS3:"Modo combate: un robot alcanzado por la ametralladora plátano",
  rgbDl:"Descargar RGB PC",
- gratuitR:"Gratis, para Windows 10 y 11",
+ gratuitR:"Gratis, para Windows 10 y 11, sobre todo con hardware Corsair",
  f6t:"Siempre actualizado",
  f6:"¿Hay una versión nueva? RGB PC le avisa, comprueba el archivo y la instala con un clic.",
  dlT:"Ilumine su PC",
  dl1:"Descargue RGB PC y abra el instalador. No se necesitan permisos de administrador.",
  dl2:"¿Windows muestra «Windows protegió su PC»? Haga clic en «Más información» y luego en «Ejecutar de todas formas». El programa no tiene firma de pago.",
- dl3:"Haga clic en «Instalar». Sus dispositivos aparecen y solo queda elegir un color.",
+ dl3:"Haga clic en «Instalar». RGB PC muestra los dispositivos que puede controlar y solo queda elegir un color.",
  dlNotes:"Versiones y sumas SHA‑256",
- legalR:"RGB PC no le rastrea: solo lee en este sitio el número de la última versión. Se ofrece sin garantía y no está creado ni aprobado por Corsair, ASRock o MSI."
+ legalR:"RGB PC no le rastrea: solo lee en este sitio el número de la última versión. Se ofrece sin garantía y no está creado ni aprobado por Corsair, ASRock o MSI.",
+ compatI:"¿Tiene dudas? RGB PC analiza su PC al iniciarse y le dice qué puede controlar."
 }
 };
 if(typeof document!=='undefined'){

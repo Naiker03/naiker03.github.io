@@ -74,6 +74,8 @@ dd{margin:4px 0 0;max-width:60ch;color:var(--doux)}
 .bouton:hover{box-shadow:0 0 0 3px var(--lum),0 0 60px var(--lum)}
 .bouton:focus-visible,.notes:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .debut .agir{flex-direction:column;align-items:start;gap:10px}
+.debut .agir small{max-width:24ch;line-height:1.35}
+.compatible>p{text-shadow:0 0 18px #000,0 0 4px #000}
 .agir small{font-size:15px;text-shadow:0 0 14px #000,0 0 4px #000}
 .notes{color:var(--clair);display:inline-flex;align-items:center;min-height:44px}
 .telecharger{min-height:100svh;display:grid;gap:24px;align-content:center;justify-items:start;padding-block:12svh}

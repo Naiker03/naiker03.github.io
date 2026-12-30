@@ -13,21 +13,42 @@
 <link rel="icon" href="icone.svg">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="rgb-pc.css">
+<script type="importmap">{"imports":{"three":"./3d/three.module.min.js","three/addons/":"./3d/addons/"}}</script>
 </head>
 <body class="rgb">
+<canvas id="fond3d" aria-hidden="true"></canvas>
 <header>
  <nav class="pages" data-label="pages" aria-label="Pages"><a href="./" data-t="solo">Projets solo</a><a href="equipe.html" data-t="equipe">Projets d'équipe</a></nav>
- <h1 translate="no">RGB PC</h1>
- <div class="intro"><p data-t="introR">Un logiciel Windows qui règle les lumières du PC au même endroit. Essaie ici : clique sur un appareil, choisis un effet, et la page prend ta couleur.</p>
-  <select id="langue" data-label="langue" aria-label="Langue" hidden></select></div>
+ <select id="langue" data-label="langue" aria-label="Langue" hidden></select>
 </header>
 <main>
-<section class="demo" data-label="demoR" aria-label="Démonstration de RGB PC">
+<section class="debut" data-vue="debut">
+ <h1 translate="no">RGB PC</h1>
+ <p data-t="introR">Un logiciel Windows qui règle les lumières du PC au même endroit. Choisis un effet en bas : tout le PC le suit.</p>
+</section>
+
+<section class="pieces" data-vue="pieces">
+ <h2 data-t="piecesT">Sept appareils, 363 LED</h2>
+ <p data-t="piecesR">Chacun se règle seul ou avec les autres. Clique sur une pièce pour ne changer qu'elle.</p>
+ <div id="etiquettes"><svg aria-hidden="true"></svg>
+  <button aria-pressed="false"><span data-t="d1">Bandes LED</span><small>129 LED</small></button>
+  <button aria-pressed="false"><span data-t="d2">Casque</span><small>1 LED</small></button>
+  <button aria-pressed="false"><span data-t="d3">Pompe et ventilateurs</span><small>69 LED</small></button>
+  <button aria-pressed="false"><span data-t="d4">Modules LINK</span><small>108 LED</small></button>
+  <button aria-pressed="false"><span data-t="d5">Mémoire</span><small>20 LED</small></button>
+  <button aria-pressed="false"><span data-t="d6">Carte graphique</span><small>30 LED</small></button>
+  <button aria-pressed="false"><span data-t="d7">Carte mère</span><small>6 LED</small></button>
+ </div>
+</section>
+
+<section class="fenetre" data-vue="fenetre" data-label="demoR" aria-label="Démonstration de RGB PC">
+ <div class="titre"><h2 data-t="fenT">Range‑le comme ton boîtier</h2>
+ <p data-t="fenR">Le logiciel dessine ton matériel à plat. Clique sur « Déplacer », puis glisse les ventilateurs où ils sont vraiment.</p></div>
+ <div class="ecran">
  <div class="barre">
   <button id="tout" aria-pressed="true" data-t="toutPc">Tout le PC</button>
-  <span class="note" data-t="noteR">Démonstration : rien n'est envoyé à ton PC.</span>
-  <button id="jouer"><span data-t="animer">Animer</span><span hidden data-t="pause">Pause</span></button>
   <button id="ranger"><span data-t="deplacer">Déplacer</span><span hidden data-t="terminer">Terminer</span></button>
+  <span class="note" data-t="noteR">Démonstration : rien n'est envoyé à ton PC.</span>
  </div>
  <div id="scene"><canvas id="toile" aria-hidden="true"></canvas>
   <button aria-pressed="false"><span data-t="d1">Bandes LED</span><small>129 LED</small></button>
@@ -38,30 +59,21 @@
   <button aria-pressed="false"><span data-t="d6">Carte graphique</span><small>30 LED</small></button>
   <button aria-pressed="false"><span data-t="d7">Carte mère</span><small>6 LED</small></button>
  </div>
- <div class="effets" id="effets" role="group" data-label="effetR" aria-label="Effet">
-  <button data-e="fixe"><span data-t="e1">Fixe</span></button><button data-e="degrade"><span data-t="e2">Deux couleurs</span></button><button data-e="respiration"><span data-t="e3">Respiration</span></button><button data-e="vague"><span data-t="e4">Arc-en-ciel</span></button><button data-e="cycle"><span data-t="e5">Cycle</span></button><button data-e="comete"><span data-t="e6">Comète</span></button><button data-e="etincelles"><span data-t="e7">Étincelles</span></button><button data-e="eteint"><span data-t="e8">Éteint</span></button>
- </div>
- <div class="reglages">
-  <div id="pastilles" role="group" data-label="couleurR" aria-label="Couleur"></div>
-  <label><span data-t="autreR">Autre couleur</span><input type="color" id="c1" value="#ffc72e"></label>
-  <label id="deux"><span data-t="secondeR">Deuxième couleur</span><input type="color" id="c2" value="#7a3cff"></label>
-  <label class="vitesse"><span data-t="vitesseR">Vitesse</span><input type="range" id="vitesse" min="0" max="100" value="45"></label>
  </div>
 </section>
 
-<section class="bloc vrai">
+<section class="fonctions" data-vue="fonctions">
  <h2 data-t="vraiR">Le vrai logiciel</h2>
  <img src="img/rgb.webp" width="1164" height="801" loading="lazy" data-alt="aG1" alt="RGB PC : le matériel du PC dessiné avec ses lumières arc-en-ciel, et les réglages en dessous">
  <dl>
   <div><dt data-t="f1t">Un appareil ou tout le PC</dt><dd data-t="f1">Clique sur le dessin d'un appareil pour ne régler que lui. Chacun affiche son nombre de LED.</dd></div>
-  <div><dt data-t="f2t">Rangé comme chez toi</dt><dd data-t="f2">Glisse les ventilateurs, les bandes et les barrettes pour que le dessin ressemble à ton boîtier.</dd></div>
-  <div><dt data-t="f3t">Tes ambiances en un clic</dt><dd data-t="f3">Garde l'éclairage actuel sous un nom et remets-le quand tu veux.</dd></div>
+   <div><dt data-t="f3t">Tes ambiances en un clic</dt><dd data-t="f3">Garde l'éclairage actuel sous un nom et remets-le quand tu veux.</dd></div>
   <div><dt data-t="f4t">Prêt à l'allumage</dt><dd data-t="f4">Il peut démarrer avec Windows et reprendre tes couleurs tout seul.</dd></div>
   <div><dt data-t="f5t">Rien de définitif</dt><dd data-t="f5">Quand tu le quittes, chaque appareil retrouve son éclairage d'avant.</dd></div>
  </dl>
 </section>
 
-<section class="bloc">
+<section class="compatible" data-vue="compat">
  <h2 data-t="compatR">Ce qu'il sait piloter</h2>
  <dl class="compat">
   <div><dt data-t="k1t">Appareils Corsair</dt><dd data-t="k1">Par iCUE, qui doit rester ouvert. Essayé avec une pompe, des ventilateurs, des bandes, de la mémoire et un casque.</dd></div>
@@ -72,7 +84,21 @@
 </section>
 </main>
 <footer><span>NaikeR</span><a href="https://github.com/Naiker03" data-t="profil">Mon profil GitHub</a></footer>
+
+<div id="console">
+ <div class="effets" id="effets" role="group" data-label="effetR" aria-label="Effet">
+  <button data-e="fixe"><span data-t="e1">Fixe</span></button><button data-e="degrade"><span data-t="e2">Deux couleurs</span></button><button data-e="respiration"><span data-t="e3">Respiration</span></button><button data-e="vague"><span data-t="e4">Arc-en-ciel</span></button><button data-e="cycle"><span data-t="e5">Cycle</span></button><button data-e="comete"><span data-t="e6">Comète</span></button><button data-e="etincelles"><span data-t="e7">Étincelles</span></button><button data-e="eteint"><span data-t="e8">Éteint</span></button>
+ </div>
+ <div class="reglages">
+  <button id="jouer"><span data-t="animer">Animer</span><span hidden data-t="pause">Pause</span></button>
+  <div id="pastilles" role="group" data-label="couleurR" aria-label="Couleur"></div>
+  <label><span data-t="autreR">Autre couleur</span><input type="color" id="c1" value="#ffc72e"></label>
+  <label id="deux"><span data-t="secondeR">Deuxième couleur</span><input type="color" id="c2" value="#7a3cff"></label>
+  <label class="vitesse"><span data-t="vitesseR">Vitesse</span><input type="range" id="vitesse" min="0" max="100" value="45"></label>
+ </div>
+</div>
 <script src="langues.js"></script>
 <script src="rgb-pc.js"></script>
+<script type="module" src="rgb-pc-3d.js"></script>
 </body>
 </html>

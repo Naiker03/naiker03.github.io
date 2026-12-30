@@ -30,11 +30,14 @@ A.forEach((a,k)=>{
  for(const p of a.p){p.a=a;p.dx=p.dy=0;p.pos=[];p.tour=[];
   for(let i=0;i<p.n;i++){const large=p.g==='barrette'?i/p.n:p.g==='carte'?i/3:total>1?(d+i)/(total-1):0;p.pos.push(large);p.tour.push(p.r?i/p.n:large)}
   p.debut=d;d+=p.n}
- a.nom=noms[k];a.dx=a.dy=0;a.phase=0;a.r={effet:'vague',c1:'#ffc72e',c2:'#7a3cff',vitesse:45};
+ a.nom=noms[k];a.dx=a.dy=0;a.phase=.56;a.r={effet:'vague',c1:'#ffc72e',c2:'#7a3cff',vitesse:45};
 });
 
 // ---- Mise en place : une ligne sur grand écran, trois sur téléphone ----
-const NOM=52;let W=0,H=0,ech=1,lignes='',choisi=null,range=false,pris=null,joue=!matchMedia('(prefers-reduced-motion:reduce)').matches,visible=true;
+const NOM=52;let W=0,H=0,ech=1,lignes='',choisi=null,range=false,pris=null,visible=true,version=0;
+// animations coupées dans le système : immobile au départ, sauf si le visiteur a déjà choisi Animer ici
+const garde=(()=>{try{return localStorage.getItem('rgb-pc-anime')}catch(e){return null}})();let joue=garde?garde==='oui':!matchMedia('(prefers-reduced-motion:reduce)').matches;
+const animer=oui=>{joue=oui;try{localStorage.setItem('rgb-pc-anime',oui?'oui':'non')}catch(e){}};
 function placer(){
  const l=scene.clientWidth;if(!l)return;
  const r=l>=900?[[0,1,2,3,4,5,6]]:l>=560?[[0,1,2],[3,4,5,6]]:[[2,1],[3,0,4],[5,6]],marge=l>=560?28:16;
@@ -43,7 +46,7 @@ function placer(){
  let y=28;
  for(const q of r){
   const haut=Math.max(...q.map(k=>A[k].h))*ech,air=(l-q.reduce((s,k)=>s+A[k].l*ech,0))/q.length;let x=air/2;
-  for(const k of q){const a=A[k];a.x=x;a.y=y+(haut-a.h*ech)/2;a.nx=x+a.l*ech/2;a.ny=y+haut+16+NOM/2;a.max=a.l*ech+air-4;x+=a.l*ech+air}
+  for(const k of q){const a=A[k];a.x=x;a.y=y+(haut-a.h*ech)/2;a.nx=x+a.l*ech/2;a.ny=y+haut+16+NOM/2;a.max=Math.max(l<560?84:0,a.l*ech+air-4);x+=a.l*ech+air}
   y+=haut+16+NOM+12;
  }
  W=l;H=Math.round(y);scene.style.height=H+'px';
@@ -93,12 +96,18 @@ function lumieres(g,p,k,gros){
  else if(p.g==='mere'){g.fillStyle=f(k[0]);boite(g,a+130*u,h+84*u,8*u,76*u,3*u);g.fill()}
  else for(const d of [19,111])arc(a+d*u,h+103*u,9*u,(gros?10:6)*u,k[0],0,1);
 }
+const couleurs=p=>{const r=p.a.r,x=lire(r.c1),y=lire(r.c2),f=EFFETS[r.effet];return (r.effet==='vague'?p.tour:p.pos).map((q,i)=>f(x,y,q,p.debut+i,p.a.phase))};
+// couleur qui éclaire la page : celle choisie, ou celle du moment pour l'arc-en-ciel et le cycle
+const lumiere=()=>{const a=cibles()[0],r=a.r;return r.effet==='eteint'?[0,0,0]:COLORE(r.effet)?lire(r.c1):teinte(a.phase)};
+function eclairer(){
+ const l=[...A[0].p[2].tour.keys()].filter(i=>i%2===0),k=couleurs(A[0].p[2]),s=document.documentElement.style;
+ s.setProperty('--lum',css(lumiere()));s.setProperty('--bande','linear-gradient(90deg,'+l.map(i=>css(k[i])).join()+')');
+}
 function dessiner(){
- if(!W)return;
+ version++;eclairer();if(!W||!visible)return;
  c.clearRect(0,0,W,H);lc.setTransform(.25,0,0,.25,0,0);lc.clearRect(0,0,W,H);
  const vues=[];
- for(const a of A){const r=a.r,x=lire(r.c1),y=lire(r.c2),f=EFFETS[r.effet];
-  for(const p of a.p){const k=(r.effet==='vague'?p.tour:p.pos).map((q,i)=>f(x,y,q,p.debut+i,a.phase));vues.push([p,k]);lumieres(lc,p,k,true)}}
+ for(const a of A)for(const p of a.p){const k=couleurs(p);vues.push([p,k]);lumieres(lc,p,k,true)}
  c.save();c.filter='blur(14px)';c.globalAlpha=.95;c.drawImage(lueur,0,0,W,H);c.restore();
  for(const [p,k] of vues){
   corps(p);lumieres(c,p,k,false);
@@ -107,11 +116,11 @@ function dessiner(){
 }
 let avant=0,attente=0;
 function boucle(t){
- attente=0;if(!joue||!visible)return;
+ attente=0;if(!joue)return;
  if(t-avant>=30){const dt=Math.min(.1,(t-avant)/1000);avant=t;for(const a of A)a.phase+=dt*tours(a.r.vitesse);dessiner()}
  lancer();
 }
-const lancer=()=>{if(!attente&&joue&&visible)attente=requestAnimationFrame(boucle)};
+const lancer=()=>{if(!attente&&joue)attente=requestAnimationFrame(boucle)};
 
 // ---- Commandes ----
 const cibles=()=>choisi?[choisi]:A,pousse=(b,oui)=>b.setAttribute('aria-pressed',oui),bascule=(b,oui)=>{b.children[0].hidden=oui;b.children[1].hidden=!oui};
@@ -122,19 +131,16 @@ function montrer(){
  for(const b of $('#effets').children)pousse(b,b.dataset.e===r.effet);
  pastilles.forEach((b,i)=>pousse(b,COLORE(r.effet)&&PALETTE[i]===r.c1));
  $('#c1').value=r.c1;$('#c2').value=r.c2;$('#deux').hidden=r.effet!=='degrade';$('#vitesse').value=r.vitesse;$('#vitesse').disabled=!ANIME(r.effet);
- bascule($('#jouer'),joue);bascule($('#ranger'),range);scene.classList.toggle('range',range);
- // la page s'éclaire de la couleur choisie, avec le texte le plus lisible dessus
- const lum=r.effet==='eteint'?'#17151a':r.c1,[R,V,B]=lire(lum).map(x=>(x/=255)<=.04045?x/12.92:((x+.055)/1.055)**2.4),y=.2126*R+.7152*V+.0722*B;
- document.body.style.setProperty('--lum',lum);document.body.style.setProperty('--encre',(y+.05)/.058>1.05/(y+.05)?'#17151a':'#fff');
+ bascule($('#jouer'),joue);$('#jouer').classList.toggle('arret',!joue);bascule($('#ranger'),range);scene.classList.toggle('range',range);
  dessiner();lancer();
 }
 const choisir=a=>{choisi=a;montrer()};
 const changer=f=>{for(const a of cibles()){f(a.r);if(!choisi)a.phase=A[0].phase}montrer()};
 const couleur=h=>changer(r=>{r.c1=h;if(!COLORE(r.effet))r.effet='fixe'});
 $('#tout').onclick=()=>choisir(null);
-$('#effets').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(ANIME(b.dataset.e))joue=true;changer(r=>r.effet=b.dataset.e)};
+$('#effets').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(ANIME(b.dataset.e))animer(true);changer(r=>r.effet=b.dataset.e)};
 $('#c1').oninput=e=>couleur(e.target.value);$('#c2').oninput=e=>changer(r=>r.c2=e.target.value);$('#vitesse').oninput=e=>changer(r=>r.vitesse=+e.target.value);
-$('#jouer').onclick=()=>{joue=!joue;montrer()};$('#ranger').onclick=()=>{range=!range;montrer()};
+$('#jouer').onclick=()=>{animer(!joue);montrer()};$('#ranger').onclick=()=>{range=!range;montrer()};
 
 const sous=e=>{const r=toile.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;return A.flatMap(a=>a.p).findLast(p=>Math.abs(x-p.cx)<p.l*ech/2+4&&Math.abs(y-p.cy)<p.h*ech/2+8)};
 toile.onclick=e=>{const p=sous(e);if(p&&!range)choisir(p.a)};
@@ -149,8 +155,11 @@ for(const a of A){
 }
 for(const z of [toile,...noms]){z.onpointermove=e=>{if(pris)bouger(e.clientX-pris.x,e.clientY-pris.y)};z.onpointerup=z.onpointercancel=lacher}
 
+new ResizeObserver(()=>document.documentElement.style.setProperty('--pied',$('#console').offsetHeight+'px')).observe($('#console'));
 new ResizeObserver(()=>{if(scene.clientWidth!==W)placer()}).observe(scene);
-new IntersectionObserver(l=>{visible=l[0].isIntersecting;lancer()}).observe(scene);
+new IntersectionObserver(l=>{visible=l[0].isIntersecting;if(visible)dessiner()}).observe(scene);
 $('#langue').addEventListener('change',poser);
+// ce que la scène 3D lit et commande (rgb-pc-3d.js)
+window.RGB={A,couleurs,lumiere,choisir,choisi:()=>choisi,joue:()=>joue,version:()=>version};
 placer();montrer();document.fonts.ready.then(poser);
 })();

@@ -112,7 +112,8 @@ const etapes=[...document.querySelectorAll('[data-vue]')].map(e=>({e,v:{
  pieces:{eclate:1,yaw:-.5,pitch:.17,dist:1.62,dx:.15,titre:0,lum:1},
  fenetre:{eclate:0,yaw:.35,pitch:.05,dist:1.15,dx:0,titre:0,lum:.14},
  fonctions:{eclate:0,yaw:-.95,pitch:.14,dist:1.22,dx:.23,titre:0,lum:1},
- compat:{eclate:.42,yaw:-.25,pitch:.1,dist:1.34,dx:.27,titre:0,lum:.8}}[e.dataset.vue]}));
+ compat:{eclate:.42,yaw:-.25,pitch:.1,dist:1.34,dx:.27,titre:0,lum:.8},
+ telecharger:{eclate:0,yaw:.45,pitch:.12,dist:1.25,dx:.27,titre:0,lum:1}}[e.dataset.vue]}));
 let W=0,H=0,ratio=Math.min(devicePixelRatio||1,1.5),vue={...etapes[0].v},tour=0,tourV=0,sale=true,pret=false;
 function voulue(){
  const y=innerHeight*.5,c=etapes.map(s=>{const r=s.e.getBoundingClientRect();return r.top+Math.min(r.height/2,innerHeight*.5)});

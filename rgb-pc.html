@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title data-titre="titreR">RGB PC, les LED du PC dans une seule fenêtre</title>
-<meta name="description" data-m="metaR" content="Un logiciel Windows pour régler les LED du PC, avec une démonstration à essayer dans la page.">
-<meta property="og:title" content="RGB PC, les LED du PC dans une seule fenêtre">
-<meta property="og:description" content="Un logiciel Windows pour régler les LED du PC, avec une démonstration à essayer dans la page.">
+<title data-titre="titreR">RGB PC, toutes les lumières du PC dans une seule fenêtre</title>
+<meta name="description" data-m="metaR" content="RGB PC règle les LED du PC depuis une seule fenêtre. Gratuit pour Windows, en six langues, avec une démonstration en 3D à essayer dans la page.">
+<meta property="og:title" content="RGB PC, toutes les lumières du PC dans une seule fenêtre">
+<meta property="og:description" content="RGB PC règle les LED du PC depuis une seule fenêtre. Gratuit pour Windows, en six langues, avec une démonstration en 3D à essayer dans la page.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://naiker03.github.io/rgb-pc.html">
 <meta property="og:image" content="https://naiker03.github.io/img/rgb.webp">
@@ -18,18 +18,19 @@
 <body class="rgb">
 <canvas id="fond3d" aria-hidden="true"></canvas>
 <header>
- <nav class="pages" data-label="pages" aria-label="Pages"><a href="./" data-t="solo">Projets solo</a><a href="equipe.html" data-t="equipe">Projets d'équipe</a></nav>
+ <nav class="pages" data-label="pages" aria-label="Pages"><a href="./" data-t="solo">Accueil</a><a href="equipe.html" data-t="equipe">Mondes à jouer</a></nav>
  <select id="langue" data-label="langue" aria-label="Langue" hidden></select>
 </header>
 <main>
 <section class="debut" data-vue="debut">
  <h1 translate="no">RGB PC</h1>
- <p data-t="introR">Un logiciel Windows qui règle les lumières du PC au même endroit. Choisis un effet en bas : tout le PC le suit.</p>
+ <p data-t="introR">Toutes les lumières de votre PC, dans une seule fenêtre. Choisissez un effet en bas : tout le PC le suit.</p>
+ <div class="agir"><a class="bouton" href="https://github.com/Naiker03/rgb-pc/releases/latest/download/Installer-RGB-PC.exe" data-t="rgbDl">Télécharger RGB PC</a><small data-t="gratuitR">Gratuit, pour Windows 10 et 11</small></div>
 </section>
 
 <section class="pieces" data-vue="pieces">
- <h2 data-t="piecesT">Sept appareils, 363 LED</h2>
- <p data-t="piecesR">Chacun se règle seul ou avec les autres. Clique sur une pièce pour ne changer qu'elle.</p>
+ <h2 data-t="piecesT">Un effet pour tout, ou pièce par pièce</h2>
+ <p data-t="piecesR">Cliquez sur une pièce pour ne changer qu'elle. Ce PC d'exemple réunit 363 LED.</p>
  <div id="etiquettes"><svg aria-hidden="true"></svg>
   <button aria-pressed="false"><span data-t="d1">Bandes LED</span><small>129 LED</small></button>
   <button aria-pressed="false"><span data-t="d2">Casque</span><small>1 LED</small></button>
@@ -42,13 +43,13 @@
 </section>
 
 <section class="fenetre" data-vue="fenetre" data-label="demoR" aria-label="Démonstration de RGB PC">
- <div class="titre"><h2 data-t="fenT">Range‑le comme ton boîtier</h2>
- <p data-t="fenR">Le logiciel dessine ton matériel à plat. Clique sur « Déplacer », puis glisse les ventilateurs où ils sont vraiment.</p></div>
+ <div class="titre"><h2 data-t="fenT">Rangez‑le comme votre boîtier</h2>
+ <p data-t="fenR">RGB PC dessine votre matériel à plat. Cliquez sur « Déplacer », puis glissez les ventilateurs où ils sont vraiment.</p></div>
  <div class="ecran">
  <div class="barre">
   <button id="tout" aria-pressed="true" data-t="toutPc">Tout le PC</button>
   <button id="ranger"><span data-t="deplacer">Déplacer</span><span hidden data-t="terminer">Terminer</span></button>
-  <span class="note" data-t="noteR">Démonstration : rien n'est envoyé à ton PC.</span>
+  <span class="note" data-t="noteR">Démonstration : rien n'est envoyé à votre PC.</span>
  </div>
  <div id="scene"><canvas id="toile" aria-hidden="true"></canvas>
   <button aria-pressed="false"><span data-t="d1">Bandes LED</span><small>129 LED</small></button>
@@ -63,27 +64,34 @@
 </section>
 
 <section class="fonctions" data-vue="fonctions">
- <h2 data-t="vraiR">Le vrai logiciel</h2>
+ <h2 data-t="vraiR">Réglé une fois, prêt tous les jours</h2>
  <img src="img/rgb.webp" width="1164" height="801" loading="lazy" data-alt="aG1" alt="RGB PC : le matériel du PC dessiné avec ses lumières arc-en-ciel, et les réglages en dessous">
  <dl>
-  <div><dt data-t="f1t">Un appareil ou tout le PC</dt><dd data-t="f1">Clique sur le dessin d'un appareil pour ne régler que lui. Chacun affiche son nombre de LED.</dd></div>
-   <div><dt data-t="f3t">Tes ambiances en un clic</dt><dd data-t="f3">Garde l'éclairage actuel sous un nom et remets-le quand tu veux.</dd></div>
-  <div><dt data-t="f4t">Prêt à l'allumage</dt><dd data-t="f4">Il peut démarrer avec Windows et reprendre tes couleurs tout seul.</dd></div>
-  <div><dt data-t="f5t">Rien de définitif</dt><dd data-t="f5">Quand tu le quittes, chaque appareil retrouve son éclairage d'avant.</dd></div>
+  <div><dt data-t="f1t">Un appareil ou tout le PC</dt><dd data-t="f1">Cliquez sur le dessin d'un appareil pour ne régler que lui. Chacun affiche son nombre de LED.</dd></div>
+  <div><dt data-t="f3t">Vos ambiances en un clic</dt><dd data-t="f3">Gardez l'éclairage actuel sous un nom et remettez-le quand vous voulez.</dd></div>
+  <div><dt data-t="f4t">Prêt à l'allumage</dt><dd data-t="f4">Il peut démarrer avec Windows et remettre vos couleurs tout seul.</dd></div>
+  <div><dt data-t="f5t">Rien de définitif</dt><dd data-t="f5">Quand vous le quittez, chaque appareil retrouve son éclairage d'avant.</dd></div>
+  <div><dt data-t="f6t">Toujours à jour</dt><dd data-t="f6">Une nouvelle version sort ? RGB PC vous prévient, vérifie le fichier et l'installe en un clic.</dd></div>
  </dl>
 </section>
 
 <section class="compatible" data-vue="compat">
- <h2 data-t="compatR">Ce qu'il sait piloter</h2>
+ <h2 data-t="compatR">Le matériel compatible</h2>
  <dl class="compat">
-  <div><dt data-t="k1t">Appareils Corsair</dt><dd data-t="k1">Par iCUE, qui doit rester ouvert. Essayé avec une pompe, des ventilateurs, des bandes, de la mémoire et un casque.</dd></div>
-  <div><dt translate="no">ASRock RX 6900 XT</dt><dd data-t="k2">En direct. C'est la seule carte graphique reconnue pour l'instant.</dd></div>
-  <div><dt translate="no">MSI MPG B550 Gaming Plus</dt><dd data-t="k3">En direct. C'est la seule carte mère reconnue pour l'instant.</dd></div>
+  <div><dt data-t="k1t">Appareils Corsair</dt><dd data-t="k1">Par Corsair iCUE 5, qui doit rester ouvert. Vérifié avec une pompe, des ventilateurs, des bandes, de la mémoire et un casque. Claviers, souris et tapis passent par le même kit officiel, mais n'ont pas encore été essayés.</dd></div>
+  <div><dt translate="no">ASRock RX 6900 XT</dt><dd data-t="k2">Pilotée directement. Aucune autre carte graphique n'est touchée.</dd></div>
+  <div><dt translate="no">MSI MPG B550 Gaming Plus</dt><dd data-t="k3">Pilotée directement. Aucune autre carte mère n'est touchée.</dd></div>
  </dl>
- <p class="etat" data-t="etatR">RGB PC est en cours de développement, en français seulement. Il n'y a pas encore de version à télécharger.</p>
+</section>
+
+<section class="telecharger" id="telecharger" data-vue="telecharger">
+ <h2 data-t="dlT">Allumez votre PC</h2>
+ <ol><li data-t="dl1">Téléchargez RGB PC et ouvrez l'installateur. Aucun droit administrateur n'est demandé.</li><li data-t="dl2">Windows affiche « Windows a protégé votre ordinateur » ? Cliquez sur « Informations complémentaires », puis « Exécuter quand même ». Le programme n'a pas de signature payante.</li><li data-t="dl3">Cliquez sur « Installer ». Vos appareils apparaissent, il ne reste qu'à choisir une couleur.</li></ol>
+ <div class="agir"><a class="bouton" href="https://github.com/Naiker03/rgb-pc/releases/latest/download/Installer-RGB-PC.exe" data-t="rgbDl">Télécharger RGB PC</a><a class="notes" href="https://github.com/Naiker03/rgb-pc/releases" data-t="dlNotes">Versions et empreintes SHA‑256</a></div>
+ <p class="legal" data-t="legalR">RGB PC ne vous suit pas : il lit seulement le numéro de la dernière version sur ce site. Il est fourni sans garantie, et n'est ni édité ni approuvé par Corsair, ASRock ou MSI.</p>
 </section>
 </main>
-<footer><span>NaikeR</span><a href="https://github.com/Naiker03" data-t="profil">Mon profil GitHub</a></footer>
+<footer><span>NaikeR</span><a href="https://github.com/Naiker03" data-t="profil">NaikeR sur GitHub</a></footer>
 
 <div id="console">
  <div class="effets" id="effets" role="group" data-label="effetR" aria-label="Effet">

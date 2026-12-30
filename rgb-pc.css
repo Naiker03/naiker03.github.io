@@ -26,7 +26,7 @@ html{color-scheme:dark;background:#050506}
 .pieces{min-height:130svh;padding-top:24svh}
 .pieces p{margin-top:14px;color:var(--doux)}
 .pieces h2,.pieces p{max-width:min(46ch,30vw)}
-.rgb .pieces h2{font-size:clamp(30px,3.6vw,68px);max-width:42vw}
+.rgb .pieces h2{font-size:clamp(30px,3.2vw,60px);max-width:29vw}
 
 #etiquettes{position:fixed;inset:0;opacity:0;visibility:hidden;transition:opacity .3s,visibility .3s;pointer-events:none}
 #etiquettes.la{opacity:1;visibility:visible}
@@ -69,7 +69,19 @@ dd{margin:4px 0 0;max-width:60ch;color:var(--doux)}
 .compatible>*{width:100%;max-width:min(720px,54vw)}
 .compat{display:grid;gap:3px}
 .compat div{position:relative;background:var(--panneau);padding:20px 22px 18px}
-.rgb .etat{max-width:min(720px,54vw);font-weight:700;text-shadow:0 0 18px #000,0 0 4px #000}
+.agir{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-top:20px;pointer-events:auto}
+.bouton{display:inline-flex;align-items:center;min-height:56px;padding:10px 28px;border-radius:4px;background:var(--clair);color:#0b0c0e;font-weight:800;font-size:18px;text-decoration:none;box-shadow:0 0 44px -6px var(--lum)}
+.bouton:hover{box-shadow:0 0 0 3px var(--lum),0 0 60px var(--lum)}
+.bouton:focus-visible,.notes:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.debut .agir{flex-direction:column;align-items:start;gap:10px}
+.agir small{font-size:15px;text-shadow:0 0 14px #000,0 0 4px #000}
+.notes{color:var(--clair);display:inline-flex;align-items:center;min-height:44px}
+.telecharger{min-height:100svh;display:grid;gap:24px;align-content:center;justify-items:start;padding-block:12svh}
+.telecharger>*{max-width:min(640px,50vw)}
+.telecharger h2,.telecharger li,.telecharger p{text-shadow:0 0 18px #000,0 0 4px #000}
+.telecharger ol{margin:0;padding-left:1.4em;display:grid;gap:14px;pointer-events:auto}
+.telecharger li::marker{font-weight:800;color:var(--lum)}
+.rgb .legal{font-size:15px;color:var(--doux)}
 .rgb footer{background:var(--panneau);padding-block:22px}
 
 /* fond non opaque exprès : opaque, Chrome sur téléphone efface le haut du canvas 3D */
@@ -104,7 +116,7 @@ dd{margin:4px 0 0;max-width:60ch;color:var(--doux)}
  .rgb header{gap:8px;padding-block:12px}
  .pieces{padding-top:6svh;min-height:120svh}
  .rgb main>section>*{max-width:none}.rgb .fonctions img{width:100%}
- .fonctions{background:linear-gradient(transparent,rgba(5,5,6,.82) 12%,rgba(5,5,6,.82) 88%,transparent)}
+ .fonctions,.telecharger{background:linear-gradient(transparent,rgba(5,5,6,.82) 12%,rgba(5,5,6,.82) 88%,transparent)}
  .fonctions dl{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){.en3d #fond3d,#etiquettes{transition:none}}

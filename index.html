@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>NaikeR, jeux et logiciels</title>
-<meta name="description" data-m="meta" content="Les projets de NaikeR : jeux, logiciels Windows et sites web.">
-<meta property="og:title" content="NaikeR, jeux et logiciels">
-<meta property="og:description" content="Un navigateur pour les jeux, un puzzle d'abeilles, un lecteur vidéo et d'autres projets.">
+<title>NaikeR, jeux et logiciels gratuits</title>
+<meta name="description" data-m="meta" content="Jeux dans le navigateur et logiciels Windows gratuits : RGB PC, Lector Film, Navigateur Jeux, Debout la ruche.">
+<meta property="og:title" content="NaikeR, jeux et logiciels gratuits">
+<meta property="og:description" content="Des jeux qui se lancent dans le navigateur, des logiciels Windows légers, et rien à payer.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://naiker03.github.io/">
 <meta property="og:image" content="https://naiker03.github.io/img/ruche.webp">
@@ -20,40 +20,37 @@
 <body class="futur solo">
 <canvas id="fond3d" aria-hidden="true"></canvas>
 <header>
- <nav class="pages" data-label="pages" aria-label="Pages"><a href="./" aria-current="page" data-t="solo">Projets solo</a><a href="equipe.html" data-t="equipe">Projets d'équipe</a></nav>
+ <nav class="pages" data-label="pages" aria-label="Pages"><a href="./" aria-current="page" data-t="solo">Accueil</a><a href="equipe.html" data-t="equipe">Mondes à jouer</a></nav>
  <select id="langue" data-label="langue" aria-label="Langue" hidden></select>
 </header>
 <main>
 <section class="debut" data-vue>
- <h1 data-t="titre">NaikeR, jeux et logiciels</h1>
- <p data-t="intro">Les jeux, logiciels Windows et sites web que je fais seul.</p>
+ <h1 data-t="titre">NaikeR, jeux et logiciels gratuits</h1>
+ <p data-t="intro">Des jeux qui se lancent dans le navigateur, des logiciels Windows légers, et rien à payer.</p>
 </section>
 
 <section class="projet" id="navigateur-jeux" data-vue>
  <h2 translate="no">Navigateur Jeux</h2>
- <p data-t="nav1">Un navigateur Windows réservé aux jeux web. Il baisse la résolution tout seul quand un jeu rame, affiche les images par seconde et bloque les pubs.</p>
- <p class="info">JavaScript, Electron</p>
- <p data-t="nav2">Gratuit, code ouvert, 16 langues.</p>
+ <p data-t="nav1">Le navigateur Windows fait pour les jeux web. Un jeu rame ? Il baisse la résolution tout seul, affiche les images par seconde et bloque les pubs.</p>
+ <p class="info" data-t="nav2">Gratuit, code ouvert, 16 langues.</p>
  <div class="liens"><a href="https://naiker03.github.io/navigateur-jeux/" data-t="telecharger">Télécharger</a><a href="https://github.com/Naiker03/navigateur-jeux" data-t="codeNav">Code de Navigateur Jeux</a></div>
  <div class="vue"><img src="img/navigateur.webp" width="1280" height="720" loading="lazy" data-alt="aNav" alt="Accueil du navigateur avec la barre d'adresse et les réglages"></div>
 </section>
 
 <section class="projet" id="rgb-pc" data-vue>
  <h2 translate="no">RGB PC</h2>
- <p data-t="rgb1">Un logiciel Windows pour régler les LED du PC depuis une seule fenêtre : ventilateurs, pompe, bandes, mémoire, casque, carte graphique et carte mère.</p>
- <p data-t="rgb2">Le matériel est dessiné à l'écran : range-le comme dans ton boîtier, clique sur un appareil, choisis une couleur ou un effet, et garde tes ambiances préférées.</p>
- <p class="info">C#, WPF, iCUE SDK</p>
- <p data-t="rgb3">Il fonctionne avec Corsair iCUE. En cours de développement, pas encore à télécharger.</p>
- <div class="liens"><a href="rgb-pc.html" data-t="rgbPage">Essayer la démo</a></div>
+ <p data-t="rgb1">Ventilateurs, pompe, bandes, mémoire, casque, carte graphique, carte mère : toutes les lumières du PC, dans une seule fenêtre.</p>
+ <p data-t="rgb2">Votre matériel est dessiné à l'écran. Cliquez sur un appareil, choisissez un effet, et gardez vos ambiances préférées.</p>
+ <p class="info" data-t="rgb3">Gratuit, six langues, mises à jour en un clic. Pour Windows 10 et 11, avec Corsair iCUE 5.</p>
+ <div class="liens"><a href="https://github.com/Naiker03/rgb-pc/releases/latest/download/Installer-RGB-PC.exe" data-t="rgbDl">Télécharger RGB PC</a><a href="rgb-pc.html" data-t="rgbPage">Essayer en 3D</a></div>
  <div class="vue"><img src="img/rgb.webp" width="1164" height="801" loading="lazy" data-alt="aG1" alt="RGB PC : le matériel du PC dessiné avec ses lumières arc-en-ciel, et les réglages en dessous"></div>
 </section>
 
 <section class="projet" id="debout-la-ruche" data-vue>
  <h2 translate="no">Debout la ruche</h2>
- <p data-t="ruche1">Un jeu de logique sur des hexagones : les chiffres disent où dorment les abeilles, à toi de toutes les trouver.</p>
+ <p data-t="ruche1">Les chiffres disent où dorment les abeilles. À vous de toutes les trouver, un hexagone après l'autre.</p>
  <p data-t="ruche2">90 niveaux, des grilles au hasard en quatre difficultés, et six langues.</p>
- <p class="info">JavaScript, Electron, Capacitor</p>
- <p data-t="ruche3">Jouable ici dans le navigateur. Versions Windows et Android en préparation.</p>
+ <p class="info" data-t="ruche3">Se joue tout de suite dans le navigateur. Versions Windows et Android en préparation.</p>
  <div class="liens"><a href="https://naiker03.github.io/debout-la-ruche/" data-t="jouer">Jouer</a></div>
  <div class="vue"><img src="img/ruche.webp" width="1280" height="720" loading="lazy" data-alt="aR1" alt="Grille d'hexagones avec des abeilles trouvées et des indices chiffrés">
   <div class="duo"><img src="img/ruche-accueil.webp" width="1280" height="720" loading="lazy" data-alt="aR2" alt="Menu d'accueil de Debout la ruche"><img src="img/ruche-23.webp" width="1280" height="720" loading="lazy" data-alt="aR3" alt="Le niveau 23 en cours de partie"></div></div>
@@ -61,32 +58,29 @@
 
 <section class="projet" id="lector-film" data-vue>
  <h2 translate="no">Lector Film</h2>
- <p data-t="lector1">Un lecteur vidéo léger pour Windows 10 et 11. Il lit la 4K HDR et envoie un film vers le téléphone avec un simple QR code. Le téléphone sert aussi de télécommande.</p>
- <p data-t="lector2">Gratuit, code ouvert, 16 langues.</p>
- <p class="info">C#, mpv</p>
+ <p data-t="lector1">Vos films en 4K HDR sur le PC, puis sur le téléphone avec un simple QR code. Le téléphone sert aussi de télécommande.</p>
+ <p class="info" data-t="lector2">Gratuit, code ouvert, 16 langues. Pour Windows 10 et 11.</p>
  <div class="liens"><a href="https://naiker03.github.io/lecteur-film/" data-t="telecharger">Télécharger</a><a href="https://github.com/Naiker03/lecteur-film" data-t="codeLector">Code de Lector Film</a></div>
  <div class="vue"><img src="img/lecteur.webp" width="680" height="510" loading="lazy" data-alt="aL" alt="Illustration du lecteur vidéo avec ses modes d'image et la télécommande sur téléphone"></div>
 </section>
 
 <section class="projet" id="top-force" data-vue>
  <h2 data-t="nTop">Carte Top Force</h2>
- <p data-t="top1">Un site pour retrouver n'importe quelle base du serveur 28 du jeu Top Force, par pseudo ou par alliance. Il montre aussi les fêtes en cours et leur temps restant.</p>
- <p data-t="top2">8 836 bases au relevé du 29 décembre 2026. En français et en anglais. Site non officiel.</p>
+ <p data-t="top1">Retrouvez n'importe quelle base du serveur 28 de Top Force, par pseudo ou par alliance. Les fêtes en cours s'affichent avec leur temps restant.</p>
+ <p class="info" data-t="top2">8 836 bases au relevé du 29 décembre 2026. En français et en anglais. Site non officiel.</p>
  <p class="avec" data-t="top3">Dans le décor, chaque cube est une vraie base.</p>
- <p class="info" data-t="topTech">JavaScript, relevé automatique de la carte</p>
  <div class="liens"><a href="https://naiker03.github.io/fetes-top-force/" data-t="ouvrir">Ouvrir la carte</a><a href="https://github.com/Naiker03/fetes-top-force" data-t="codeTop">Code de la carte</a></div>
  <div class="vue"><img src="img/topforce.webp" width="586" height="586" loading="lazy" data-alt="aT" alt="Carte du serveur 28, chaque point bleu est une base"></div>
 </section>
 
 <section class="projet" id="zombies" data-vue>
  <h2 data-t="nZombies">FPS zombies</h2>
- <p data-t="zom1">Un jeu de survie à la première personne : des vagues de zombies te poursuivent et attaquent au corps à corps.</p>
- <p class="info">C++, Unreal Engine 5.9</p>
- <p data-t="zom2">Prototype en cours, avec un niveau et des personnages de test. Le titre est provisoire.</p>
+ <p data-t="zom1">Des vagues de zombies, au corps à corps, et vous au milieu. Un jeu de survie à la première personne.</p>
+ <p class="info" data-t="zom2">En préparation. Le niveau, les personnages et le titre vont encore changer.</p>
  <div class="vue"><img src="img/zombies.webp" width="1014" height="550" loading="lazy" data-alt="aZ" alt="Prototype : un personnage vert s'approche dans un niveau de test"></div>
 </section>
 </main>
-<footer><span>NaikeR</span><a href="https://github.com/Naiker03" data-t="profil">Mon profil GitHub</a></footer>
+<footer><span>NaikeR</span><a href="https://github.com/Naiker03" data-t="profil">NaikeR sur GitHub</a></footer>
 <div id="index"><nav data-label="projets" aria-label="Projets"><a href="#navigateur-jeux" translate="no">Navigateur Jeux</a><a href="#rgb-pc" translate="no">RGB PC</a><a href="#debout-la-ruche" translate="no">Debout la ruche</a><a href="#lector-film" translate="no">Lector Film</a><a href="#top-force" data-t="nTop">Carte Top Force</a><a href="#zombies" data-t="nZombies">FPS zombies</a></nav>
  <button id="jouer" hidden><span data-t="animer">Animer</span><span hidden data-t="pause">Pause</span></button></div>
 <script src="langues.js"></script>

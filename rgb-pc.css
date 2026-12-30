@@ -1,0 +1,57 @@
+/* La page entière prend la couleur choisie dans la démonstration : --lum et --encre viennent de rgb-pc.js */
+.rgb{--lum:#ffc72e;--encre:#17151a;background:var(--lum);color:var(--encre);transition:background-color .5s,color .5s}
+.rgb [hidden]{display:none}
+.rgb h1{white-space:nowrap;font-size:clamp(56px,10vw,136px);font-weight:900;font-stretch:125%;line-height:.86;letter-spacing:-.03em}
+.rgb header{padding-block:clamp(20px,2vw,28px)}
+@media(min-width:761px){.rgb header{grid-template-columns:auto minmax(0,1fr)}}
+.rgb .pages a{border-color:currentColor}
+.rgb select{border:2px solid var(--encre)}
+.rgb button{font:inherit;font-weight:600;color:inherit;cursor:pointer}
+
+.demo{--gris:#2b2d30;background:#121315;color:#f4f4f2;padding:16px max(5vw,16px) 24px;display:grid;gap:16px}
+.demo>*{width:100%;max-width:1240px;margin-inline:auto}
+.barre{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.note{flex:1 1 200px;color:#b9bbbf;font-size:15px;padding-inline:8px}
+.barre button,.effets button{background:var(--gris);border:0;border-radius:6px;min-height:44px;padding:8px 16px}
+.barre button:hover,.effets button:hover{background:#45484d}
+.demo .barre [aria-pressed=true],.demo .effets [aria-pressed=true]{background:#f4f4f2;color:#17151a}
+
+#scene{position:relative;min-height:300px}
+#toile{position:absolute;inset:0;width:100%;height:100%;cursor:pointer}
+#scene button{position:absolute;left:0;top:0;background:none;border:2px solid transparent;border-radius:8px;padding:4px;color:#b9bbbf;font-size:15px;line-height:1.3;text-align:center;min-height:44px}
+#scene button span,#scene button small{display:block}
+#scene button small{font-size:13px;font-weight:400}
+#scene button:hover{color:#f4f4f2}
+#scene [aria-pressed=true]{border-color:#f4f4f2;color:#f4f4f2}
+#scene.range #toile,#scene.range button{cursor:move;touch-action:none}
+
+.effets{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px}
+.effets button{padding-inline:6px;font-size:15px;line-height:1.2}
+.reglages{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:center;font-size:15px}
+#pastilles{display:flex;flex-wrap:wrap;gap:6px}
+#pastilles button{width:44px;height:44px;border:6px solid #121315;border-radius:50%;padding:0;outline:2px solid transparent;outline-offset:-2px}
+#pastilles button:hover{outline-color:#7d8187}
+#pastilles [aria-pressed=true]{outline-color:#f4f4f2}
+#pastilles button:focus-visible{outline:3px solid #f4f4f2;outline-offset:2px}
+.reglages label:not([hidden]){display:flex;gap:10px;align-items:center;min-height:44px}
+.reglages input[type=color]{width:52px;height:36px;padding:2px;border:1px solid #7d8187;border-radius:6px;background:none;cursor:pointer}
+.vitesse{flex:1 1 200px}
+.vitesse input{flex:1;accent-color:#f4f4f2;color-scheme:dark}
+
+.bloc{max-width:1240px;margin:auto;padding:clamp(40px,6vw,88px) 0 0;width:calc(100% - 2*max(5vw,16px))}
+.bloc:last-child{padding-bottom:clamp(40px,6vw,88px)}
+.vrai{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px clamp(28px,4vw,60px);align-items:start}
+.vrai h2{grid-column:1/-1}
+.vrai img{border-radius:10px}
+dl{margin:0;display:grid;gap:20px}
+dt{font-weight:800;font-size:20px;line-height:1.25}
+dd{margin:4px 0 0;max-width:60ch}
+.compat{margin-top:24px;gap:0}
+.compat div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:4px clamp(28px,4vw,60px);padding-block:16px;border-top:2px solid}
+.compat dd{margin:0}
+.etat{padding-top:20px;border-top:2px solid;max-width:none;font-weight:700}
+
+@media(max-width:900px){.effets{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:760px){.vrai,.compat div{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.effets{grid-template-columns:repeat(2,minmax(0,1fr))}#scene button{font-size:13px;padding-inline:0}}
+@media(prefers-reduced-motion:reduce){.rgb{transition:none}}

@@ -1,4 +1,4 @@
-# Portfolio de Naiker03
+# Portfolio de NaikeR
 
 Mes jeux, logiciels et sites : **https://naiker03.github.io/**
 

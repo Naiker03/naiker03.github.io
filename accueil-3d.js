@@ -33,7 +33,7 @@ const formes=[
    else if(d<.72)for(let n=0;n<3;n++)r.push([x,y,.45-n*pas,.09,.095,.11,0]);
    else if(d<2.3){const q=((a/6.2832*7+d*.42)%1+1)%1;if(q<.68)for(let n=0;n<2;n++)r.push([x,y,.28-q*.75-n*pas,.2,.21,.24,0])}}
   return r},
- // 3. Debout la ruche : des alvéoles, des indices et des abeilles
+ // 3. Wake the Hive : des alvéoles, des indices et des abeilles
  pas=>{const r=[],R=1.02,hexa=(o,c,k=.94)=>{o.fillStyle=c;o.beginPath();for(let i=0;i<6;i++)o.lineTo(Math.cos(i*Math.PI/3)*R*k,Math.sin(i*Math.PI/3)*R*k);o.fill()};
   const cases=[];for(let q=-3;q<=3;q++)for(let s=-2;s<=2;s++){const y=(s+(q&1?.5:0))*R*1.732;if(Math.abs(q)*.95+Math.abs(y)*.72<3.9)cases.push([q*R*1.5,y])}
   const quoi=['m','2','a','m','m','a','3','m','1','m','a','m','m','2','a','m','4','m','a','m','m','1','m','a','m'];

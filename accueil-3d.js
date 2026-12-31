@@ -21,7 +21,7 @@ const arrondi=(o,x,y,l,h,r,c)=>{o.fillStyle=c;o.beginPath();o.roundRect(x,y,l,h,
 const formes=[
  // 0. Le nom
  pas=>plaque(pas,11,2.8,o=>{o.fillStyle='#ffc72e';o.font='900 expanded 2.62px Archivo, sans-serif';const w=o.measureText('NaikeR').width;texte(o,'NaikeR',0,-.98,2.62*Math.min(1.05,10.7/w))},{couches:7,z:pas*3,force:1.55}),
- // 1. Navigateur Jeux : une manette sort de la fenêtre du navigateur
+ // 1. Navgames : une manette sort de la fenêtre du navigateur
  pas=>[...plaque(pas,9.4,6,o=>{arrondi(o,-4.7,-3,9.4,6,.35,'#3d5bd9');o.globalCompositeOperation='destination-out';o.fillRect(-4.4,-2.7,8.8,4.5);o.globalCompositeOperation='source-over';
    for(const [i,c] of ['#ff5f57','#ffc72e','#3ddc84'].entries())rond(o,-4.15+i*.5,2.4,.17,c);arrondi(o,-2.6,2.12,6.7,.56,.28,'#dfe6ff')},{couches:3,z:-.6}),
   ...plaque(pas,7,4.6,o=>{o.fillStyle='#f4f6ff';o.beginPath();o.moveTo(-1.9,1.35);o.lineTo(1.9,1.35);o.bezierCurveTo(3.1,1.35,3.3,-.2,3.35,-1.3);o.bezierCurveTo(3.35,-2.3,2.3,-2.2,1.8,-1.2);o.quadraticCurveTo(1.5,-.75,1,-.75);o.lineTo(-1,-.75);o.quadraticCurveTo(-1.5,-.75,-1.8,-1.2);o.bezierCurveTo(-2.3,-2.2,-3.35,-2.3,-3.35,-1.3);o.bezierCurveTo(-3.3,-.2,-3.1,1.35,-1.9,1.35);o.fill()},{couches:5,z:1.1,relief:(x,y)=>-.09*x*x+(y<-.8?.25:0)}),

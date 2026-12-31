@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-titre="titrePage">Jeux pour enfants, gratuits et sans pub</title>
+<meta name="description" data-m="meta" content="Des jeux pour enfants à ouvrir sur téléphone : sans pub, sans compte et sans achat. Premier jeu : Mèche Folle, un salon de coiffure.">
+<meta property="og:title" content="Jeux pour enfants, gratuits et sans pub">
+<meta property="og:image" content="https://naiker03.github.io/enfants/icone-192.png">
+<meta name="theme-color" content="#74cfc5">
+<link rel="icon" href="icone-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="mur">
+ <canvas id="tete" role="img" data-label="aTete" aria-label="Une tête à coiffer : glisse le doigt ou la souris dans les cheveux"></canvas>
+ <select id="langue" data-label="langue" aria-label="Langue"></select>
+ <div class="mots">
+  <h1 data-t="titre">Jeux pour enfants</h1>
+  <p data-t="intro">Sans pub, sans compte, sans achat. Choisis un outil et coiffe-la tout de suite !</p>
+  <a class="jouer" data-jeu href="https://naiker03.github.io/meche-folle/" data-t="jouer">Jouer à Mèche Folle</a>
+ </div>
+ <div class="outils" role="group" data-label="outils" aria-label="Outils"></div>
+</header>
+<main>
+<section class="jeu" id="meche-folle">
+ <video id="film" controls playsinline preload="none" width="720" height="1280" poster="video/fr.jpg" data-label="aFilm" aria-label="Vidéo : comment on joue à Mèche Folle"></video>
+ <div>
+  <h2 data-t="nom">Mèche Folle</h2>
+  <p data-t="jeu1">Le salon de coiffure est ouvert ! Lave, coupe, boucle, tresse et peins les cheveux, ajoute un nœud ou une couronne, puis prends la photo.</p>
+  <p data-t="jeu2">Les clientes montrent leurs souhaits en images : pas besoin de savoir lire, et on ne peut jamais perdre. Un chat et une licorne attendent leur tour.</p>
+  <p data-t="jeu3">La vidéo montre tout en une minute.</p>
+  <a class="jouer" data-jeu href="https://naiker03.github.io/meche-folle/" data-t="jouer">Jouer à Mèche Folle</a>
+ </div>
+</section>
+<section class="parents" id="parents">
+ <div>
+  <h2 data-t="par">Pour les parents</h2>
+  <p data-t="par1">Il n'y a ni publicité, ni achat, ni compte à créer. Les photos de l'album restent sur l'appareil, le jeu ne les envoie nulle part.</p>
+  <p data-t="par2">Le jeu est en français, en turc et en anglais. Il est fait pour le téléphone et la tablette, et s'essaie aussi sur ordinateur.</p>
+ </div>
+ <div>
+  <h3 data-t="ios">L'installer sur un iPhone ou un iPad</h3>
+  <ol><li data-t="ios1">Ouvrez le jeu dans Safari et touchez Partager, parfois rangé dans le menu à trois points.</li><li data-t="ios2">Choisissez « Sur l'écran d'accueil ».</li><li data-t="ios3">Touchez « Ajouter ». Le jeu a son icône et s'ouvre ensuite même sans internet.</li></ol>
+  <p data-t="ios4">Temps d'écran bloque les sites web ? Ajoutez l'adresse naiker03.github.io aux sites autorisés.</p>
+  <h3 data-t="and">Sur Android</h3>
+  <p data-t="and1">Ouvrez le jeu dans Chrome et touchez « Installer ».</p>
+ </div>
+</section>
+</main>
+<script src="textes.js"></script><script src="cheveux.js"></script><script src="dessin.js"></script><script src="page.js"></script>
+</body>
+</html>

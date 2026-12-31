@@ -19,6 +19,8 @@ cv.onpointerdown=e=>{const[x,y]=lieu(e);doigt={x,y,lx:x,ly:y,id:e.pointerId};try
 cv.onpointermove=e=>{const[x,y]=lieu(e);regard=[borne((x-CX)/160,-1,1),borne((y-CY)/160,-1,1)];if(doigt?.id===e.pointerId){doigt.x=x;doigt.y=y}else if(!calme)reveil()};
 cv.onpointerup=cv.onpointercancel=()=>{doigt=null};
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)reveil()}).observe(cv);document.addEventListener('visibilitychange',()=>{if(!document.hidden)reveil()});
+// la poursuite se lance toute seule quand on la voit, sauf si les animations sont coupées
+if(!calme)new IntersectionObserver(([e])=>{const v=$('#film2');e.isIntersecting?v.play().catch(()=>{}):v.pause()},{threshold:.35}).observe($('#film2'));
 // outils
 const BOUTONS=[['ciseaux','oCouper'],['pinceau','oPeindre'],['boucleur','oBoucler'],['style','oCoiffure'],['neuf','oNeuf']];
 function icone(b,f){const c=document.createElement('canvas');c.width=c.height=120;const x=c.getContext('2d');x.translate(60,60);x.scale(1.6,1.6);x.lineCap=x.lineJoin='round';f(x);b.replaceChildren(c)}
@@ -27,7 +29,7 @@ const zone=$('.outils');for(const[o,cle]of BOUTONS){const b=document.createEleme
 function presses(){for(const b of zone.children){const o=b.dataset.o;if(o!='style'&&o!='neuf')b.setAttribute('aria-pressed',o==outil);icone(b,o=='pinceau'?x=>OBJETS.pinceau(x,teinte(COUL[coul])):o=='style'?x=>{x.scale(.84,.84);x.translate(0,4);miniTete(x,STYLES[(STYLES.indexOf(T.style)+1)%STYLES.length])}:o=='neuf'?x=>{x.lineWidth=5;forme(x,'M-13 -8A16 16 0 1 1 -16 5M-15 -20V-7H-2',0,'#6b1b45')}:OBJETS[o])}}
 // langues
 function parler(l,garder){langue=l in TEXTES?l:'en';const t=TEXTES[langue];document.documentElement.lang=langue;document.title=t.titrePage;$('[data-m]').content=t.meta;document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t[e.dataset.t]);document.querySelectorAll('[data-label]').forEach(e=>{e.setAttribute('aria-label',t[e.dataset.label]);if(e.tagName=='BUTTON')e.title=t[e.dataset.label]});
- document.querySelectorAll('[data-jeu]').forEach(a=>a.href='https://naiker03.github.io/meche-folle/?lang='+langue);const f=$('#film');f.poster='video/'+langue+'.jpg';f.src='video/'+langue+'.mp4';$('#langue').value=langue;if(garder)try{localStorage.setItem('enfants-langue',langue)}catch{}}
+ document.querySelectorAll('[data-jeu]').forEach(a=>a.href=a.href.split('?')[0]+'?lang='+langue);const f=$('#film');f.poster='video/'+langue+'.jpg';f.src='video/'+langue+'.mp4';$('#langue').value=langue;if(garder)try{localStorage.setItem('enfants-langue',langue)}catch{}}
 $('#langue').append(...Object.entries(LANGUES).map(([k,n])=>new Option(n,k)));$('#langue').onchange=e=>parler(e.target.value,true);
 let gardee;try{gardee=localStorage.getItem('enfants-langue')}catch{}const voulue=new URLSearchParams(location.search).get('lang');
 neuve();presses();parler([voulue,gardee,...(navigator.languages||[navigator.language]).map(l=>l.slice(0,2))].find(l=>l in TEXTES)||'en');new ResizeObserver(mesurer).observe(cv);mesurer();window.Jeu={get T(){return T},get vue(){return vue}};

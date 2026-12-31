@@ -30,3 +30,7 @@ ol{padding-left:1.5em;display:grid;gap:10px}li::marker{font-weight:800;color:var
  h1{font-size:clamp(52px,16vw,96px)}.outils{left:50%;gap:7px}.outils button{width:54px;height:54px}.outils canvas{width:46px;height:46px}
  .jeu,.parents{grid-template-columns:minmax(0,1fr);padding-block:48px}.jeu>div{order:-1}.jeu video{max-width:400px;margin:auto}}
 @media(max-width:820px){.police{grid-template-columns:minmax(0,1fr)}.jeu.police video{max-width:none}}
+.lien{color:inherit;font-size:21px;text-underline-offset:5px;padding:8px 0}
+.appli{background:var(--jaune);display:grid;grid-template-columns:minmax(0,320px) minmax(0,680px);justify-content:center;align-items:center;gap:clamp(28px,6vw,90px);padding:72px var(--marge)}
+.appli>img{width:100%;height:auto;border:8px solid #fff;border-radius:24%;box-shadow:0 10px 0 #d19a00}.appli>div{display:grid;gap:18px;justify-items:start}.appli h2{font-size:clamp(38px,4.6vw,60px)}.appli .jouer{background:#1746d1;box-shadow:0 6px 0 #0e2f96;color:#fff}.appli a:not(.jouer){color:inherit}.appli li::marker{color:#1746d1}
+@media(max-width:820px){.appli{grid-template-columns:minmax(0,1fr);padding-block:48px}.appli>img{width:150px}}

@@ -33,4 +33,6 @@ function parler(l,garder){langue=l in TEXTES?l:'en';const t=TEXTES[langue];docum
 $('#langue').append(...Object.entries(LANGUES).map(([k,n])=>new Option(n,k)));$('#langue').onchange=e=>parler(e.target.value,true);
 let gardee;try{gardee=localStorage.getItem('enfants-langue')}catch{}const voulue=new URLSearchParams(location.search).get('lang');
 neuve();presses();parler([voulue,gardee,...(navigator.languages||[navigator.language]).map(l=>l.slice(0,2))].find(l=>l in TEXTES)||'en');new ResizeObserver(mesurer).observe(cv);mesurer();window.Jeu={get T(){return T},get vue(){return vue}};
+// …/kids/#app : arriver sur l'appli même si la page a bougé pendant le chargement
+if(location.hash=='#app')document.fonts.ready.then(()=>$('#app').scrollIntoView());
 })();

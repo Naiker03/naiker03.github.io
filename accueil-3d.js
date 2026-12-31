@@ -1,4 +1,4 @@
-// Accueil : 8 836 cubes, un par base de la carte Top Force. Ils écrivent le nom, puis se rassemblent en chaque projet.
+// Accueil : 8 227 cubes, un par base de la carte Top Force. Ils écrivent le nom, puis se rassemblent en chaque projet.
 import {THREE,V,scene,camera,etat,lancer,entre,decaler,mix} from './fond3d.js';
 
 const carte=new Uint16Array(await (await fetch('3d/carte.bin')).arrayBuffer()),N=carte.length/2;

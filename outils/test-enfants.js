@@ -1,6 +1,0 @@
-// node outils/test-enfants.js : textes de enfants/ complets, page en français identique, et aucun lien entre cette page et le portfolio (voulu).
-const fs=require('fs'),p=require('path').join(__dirname,'..'),{LANGUES,TEXTES:T}=require(p+'/enfants/textes.js'),h=fs.readFileSync(p+'/enfants/index.html','utf8'),js=fs.readFileSync(p+'/enfants/page.js','utf8');let n=0;const non=m=>{n++;console.log('RATÉ',m)};
-for(const l in LANGUES){for(const k in T.fr)if(!T[l][k]?.trim())non(l+' manque '+k);for(const k in T[l])if(!(k in T.fr))non(l+' en trop '+k);for(const f of['mp4','jpg'])if(!fs.existsSync(`${p}/enfants/video/${l}.${f}`))non('vidéo '+l+'.'+f)}
-for(const m of h.matchAll(/data-(?:t|titre)="(\w+)">([^<]*)</g))if(T.fr[m[1]]!==m[2])non('page '+m[1]);for(const m of h.matchAll(/data-label="(\w+)" aria-label="([^"]*)"/g))if(T.fr[m[1]]!==m[2])non('page '+m[1]);for(const m of h.matchAll(/data-m="(\w+)" content="([^"]*)"/g))if(T.fr[m[1]]!==m[2])non('page '+m[1]);
-for(const f of['index.html','equipe.html','rgb-pc.html','langues.js'])if(/enfants\/|meche-folle/.test(fs.readFileSync(p+'/'+f,'utf8')))non(f+' mène à la page enfants');if(/href="(\.\.|\/|https:\/\/naiker03\.github\.io\/(?!meche-folle))/.test(h+js))non('la page enfants mène au portfolio');
-console.log(n?n+' raté(s)':'page enfants : tout est bon');process.exit(n?1:0);

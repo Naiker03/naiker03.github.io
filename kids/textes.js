@@ -1,4 +1,4 @@
-// Textes de la page enfants, dans les langues du jeu. outils/test-enfants.js vérifie qu'il ne manque rien.
+// Textes de la page enfants, dans les langues du jeu. outils/test-kids.js vérifie qu'il ne manque rien.
 const LANGUES={fr:'Français',tr:'Türkçe',en:'English'};
 const TEXTES={
 fr:{titrePage:'Jeux pour enfants, gratuits et sans pub',meta:'Des jeux pour enfants à ouvrir sur téléphone : sans pub, sans compte et sans achat. Premier jeu : Mèche Folle, un salon de coiffure.',langue:'Langue',titre:'Jeux pour enfants',intro:'Sans pub, sans compte, sans achat. Choisis un outil et coiffe-la tout de suite !',jouer:'Jouer à Mèche Folle',nom:'Mèche Folle',outils:'Outils',aTete:'Une tête à coiffer : glisse le doigt ou la souris dans les cheveux',aFilm:'Vidéo : comment on joue à Mèche Folle',

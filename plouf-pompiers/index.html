@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Plouf Pompiers</title>
+<meta name="claude:search" content="Jeu de pompiers en 3D pour enfants. On fonce vers la fumée, on éteint des flammes rigolotes avec la lance à eau, on sauve chats et habitants avec l'échelle ou la toile, et l'argent gagné sert à acheter des camions. Au doigt, au clavier ou à la souris, en français, turc et anglais. Firefighter game for kids, itfaiye oyunu.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#d65208">
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icones/icone-192.png">
+<link rel="apple-touch-icon" href="icones/apple-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Plouf Pompiers">
+<meta name="description" content="Jeu de pompiers en 3D pour enfants : éteindre les flammes, sauver tout le monde et gagner de l'argent, sans pub ni compte.">
+</head>
+<body>
+<div id="app" data-ecran="attente">
+  <div id="charge" style="position:fixed;inset:auto 15% 12%;height:14px;border-radius:9px;background:#17264d55;overflow:hidden;z-index:99"><i style="display:block;height:100%;width:4%;background:#ffd23f;border-radius:9px;transition:width .3s"></i></div><canvas id="scene"></canvas>
+  <div id="bulles" aria-hidden="true"></div>
+
+  <section class="ecran" id="accueil">
+    <button class="rond coin" id="b-options" data-a="options"></button>
+    <div class="cote"><h1><span data-t="titre"></span> <small id="version"></small></h1>
+      <div class="menu"><button class="gros" id="b-jouer"><span data-t="jouer"></span><small id="num"></small></button>
+      <div class="duo"><button class="moyen" id="b-garage"><i data-i="garage"></i><span data-t="garage"></span></button><button class="moyen" id="b-balade"><i data-i="carte"></i><span data-t="balade"></span></button></div></div></div>
+  </section>
+
+  <section class="ecran" id="jeu">
+    <div class="haut"><button class="rond" id="b-pause" data-a="pause"></button><div id="cibles" role="img"></div></div>
+    <div id="sieges" role="img"></div>
+    <div id="fleches" aria-hidden="true"></div>
+    <button id="b-turbo" data-a="turbo"><i></i></button>
+    <div id="manche" aria-hidden="true"><i></i></div>
+    <div id="main" hidden aria-hidden="true"></div>
+  </section>
+
+  <section class="ecran" id="feu">
+    <button class="rond coin gauche" id="s-pause" data-a="pause"></button>
+    <div id="etapes" role="img"></div>
+    <div id="anneau" hidden aria-hidden="true"></div><div id="aide" hidden aria-hidden="true"></div>
+  </section>
+
+  <section class="ecran" id="fin">
+    <div class="carte"><h2 data-t="bravo"></h2><div id="etoiles" role="img"></div><div id="prises"></div><p id="total"></p><p id="neuf"></p>
+      <button class="gros" id="b-suite" data-t="suivante"></button><div class="duo"><button class="moyen" id="f-garage"><i data-i="garage"></i><span data-t="garage"></span></button><button class="moyen" id="f-accueil"><i data-i="maison"></i><span data-t="accueil"></span></button></div></div>
+  </section>
+
+  <section class="ecran" id="garage">
+    <button class="rond coin gauche" id="g-retour" data-a="retour"></button>
+    <button class="rond nav" id="g-moins" data-a="precedent"></button><button class="rond nav" id="g-plus" data-a="apres"></button>
+    <div id="etabli"><div id="rayon"></div><nav id="onglets"></nav></div>
+  </section>
+
+  <div id="bourse" role="img"></div>
+  <div class="voile" id="v-zones" hidden><div class="carte large" role="dialog" aria-modal="true"><h2 data-t="ou"></h2><div id="zones"></div><button class="moyen" id="z-fermer" data-t="fermer"></button></div></div>
+  <div class="voile" id="v-pause" hidden><div class="carte" role="dialog" aria-modal="true"><h2 data-t="pause"></h2><button class="gros" id="p-suite" data-t="reprendre"></button><div class="duo"><button class="moyen" id="p-options"><i data-i="reglages"></i><span data-t="options"></span></button><button class="moyen" id="p-accueil"><i data-i="maison"></i><span data-t="accueil"></span></button></div></div></div>
+  <div class="voile" id="v-options" hidden><div class="carte" role="dialog" aria-modal="true"><h2 data-t="options"></h2><button class="ligne" id="o-sons"></button><button class="ligne" id="o-musique"></button><button class="ligne" id="o-vibre"></button><h3 data-t="langue"></h3><div id="langues"></div><button class="moyen" id="o-fermer" data-t="fermer"></button></div></div>
+  <div id="mot" role="status"></div>
+</div>
+<script src="three.min.js"></script><script src="langues.js"></script><script src="sons.js"></script><script src="modeles.js"></script><script src="outils-3d.min.js"></script><script src="matieres.js"></script><script src="effets.js"></script><script src="scenes.js"></script><script src="ville.js"></script><script src="jeu.js"></script>
+</body>
+</html>

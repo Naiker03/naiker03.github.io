@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr" data-jeu="okey-dokey">
+<head>
+<meta charset="utf-8">
+<title>Okey Dokey</title>
+<meta name="description" content="Des tuiles d'okey, des combinaisons, et des scores qui s'envolent.">
+<meta property="og:title" content="Okey Dokey">
+<meta property="og:description" content="Des tuiles d'okey, des combinaisons, et des scores qui s'envolent.">
+<meta property="og:url" content="https://naiker03.github.io/okey-dokey/">
+<meta property="og:image" content="https://naiker03.github.io/okey-dokey/icone.png">
+<link rel="icon" type="image/png" href="icone.png?v=2879f1fa">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="stylesheet" href="polices.css?v=0a385672">
+<link rel="stylesheet" href="style.css?v=086731b5">
+</head>
+<body>
+<div id="jeu" hidden>
+ <div id="adv"></div>
+ <div id="marque"><div id="but"></div><b id="score"></b><div id="prog"><i></i></div></div>
+ <div id="stats"><p><b id="s-coups"></b><span data-t="s_coups"></span></p><p><b id="s-def"></b><span data-t="s_def"></span></p><p class="arg"><b id="s-arg"></b><span>₺</span></p><p class="tab"><span id="s-table"></span></p><button data-a="pause" data-al="pause" id="b-pause"><i></i></button></div>
+ <div id="bonheurs"></div>
+ <div id="nappe"></div>
+ <button id="apercu" data-a="apercu" tabindex="-1"></button>
+ <div id="istaka"></div>
+ <div id="actions"><button id="b-tri" data-a="tri"></button><button data-a="indice" data-t="indice"></button><button id="b-jeter" data-a="jeter"></button><button id="b-poser" class="fort" data-a="poser"></button></div>
+ <p id="conseil" hidden></p>
+ <div id="bulle" class="det" hidden></div>
+</div>
+<div id="ecran"></div>
+<script src="langues.js?v=ad1a2fe2"></script>
+<script src="commun.js?v=9ea8789c"></script>
+<script src="moteur.js?v=9bcf72a2"></script>
+<script src="dessins.js?v=e2d73728"></script>
+<script src="jeu.js?v=5d6fe5f0"></script>
+</body>
+</html>

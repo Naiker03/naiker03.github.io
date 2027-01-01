@@ -1,0 +1,12 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:,"><title>Invitation</title>
+<style>body{margin:0;min-height:100vh;display:grid;place-items:center;background:#14351f;color:#fff6dd;font:600 18px/1.6 system-ui,sans-serif;text-align:center}p{padding:0 24px}i{display:block;width:220px;height:8px;margin:18px auto;border-radius:9px;background:#ffffff22;overflow:hidden}i b{display:block;height:100%;width:0;background:#ffd52e}</style></head>
+<body><p id="m">Chargement · Yükleniyor · Loading<i><b id="b"></b></i></p><script>
+(async()=>{const M=t=>{document.getElementById('m').textContent=t;};let c=location.hash.slice(1).split('.')[0];
+if(c.length!=24)return M('Lien incomplet : copie le lien en entier. · Bağlantı eksik: tamamını kopyala. · Incomplete link: copy all of it.');
+try{const r=await fetch('d.bin',{cache:'no-cache'});if(!r.ok)throw Error('reseau');const n=+r.headers.get('content-length')||2653723,l=r.body.getReader(),T=[];let q=0;for(;;){const{done,value}=await l.read();if(done)break;T.push(value);q+=value.length;document.getElementById('b').style.width=Math.min(100,q/n*100)+'%';}
+const D=new Uint8Array(await new Blob(T).arrayBuffer()),k=await crypto.subtle.importKey('raw',await crypto.subtle.digest('SHA-256',new TextEncoder().encode(c)),'AES-GCM',false,['decrypt']);
+let z;try{z=await crypto.subtle.decrypt({name:'AES-GCM',iv:D.slice(0,12)},k,D.slice(12));}catch(e){return M('Ce lien ne marche pas ou plus. · Bu bağlantı geçerli değil. · This link does not work.');}
+const h=await new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).text();window.CLE_LIEN=c;document.open();document.write(h);document.close();}catch(e){M('Connexion impossible, réessaie. · Bağlantı kurulamadı, tekrar dene. · Could not connect, try again.');}})();
+addEventListener('hashchange',()=>{if(!window.Jeu)location.reload();});
+</script></body></html>

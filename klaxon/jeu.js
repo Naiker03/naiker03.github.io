@@ -33,7 +33,9 @@ function preparer(niv,estDemo){demo=estDemo;M=Moteur.creer(niv,estDemo?{}:{grain
 function lancer(i){num=i;Sons.demarrer();preparer(i<0?villeLibre():NIVEAUX[i],false);montrer('jeu');Sons.pluie(/pluie|orage/.test(M.niv.theme));Sons.musique(true);hud(true);
  const u=M.niv.tuto;$('hud').classList.toggle('sansJauge',M.niv.perdre===false);if(u==1){cible={c:M.C[0],d:0};dire(t(tactile?'tuto1':'tuto1S'),60);suite=[['tutoDanger',7],['tutoCentre',7],['tuto2',6]]}else if(u==2){dire(t('tutoCentre'),6);if(!tactile)suite=[['tutoClavier',9]]}else if(u==3)dire(t('tuto3'),7);else if(i==7)dire(t('zoom'),6);else dire((i<0?t('ville')+' '+M.niv.graine:t('niveau',i+1)+(langue=='fr'?' : ':': ')+t(M.niv.nom)),2.6)}
 function ouvrirLibre(){ecran='libre';preparer(villeLibre(),true);montrer('libre')}
-function auMenu(){ecran='menu';Sons.pluie(false);Sons.sirene(false);const p=prochain();preparer({...NIVEAUX[[7,10,6,9,11][(Date.now()/36e5|0)%5]],cible:Infinity,duree:1e9,ambu:40},true);montrer('menu')}
+function auMenu(){ecran='menu';Sons.pluie(false);Sons.sirene(false);fondMenu();montrer('menu')}
+// la ville qui vit derrière les menus
+function fondMenu(){const p=prochain();preparer({...NIVEAUX[[7,10,6,9,11][(Date.now()/36e5|0)%5]],cible:Infinity,duree:1e9,ambu:40},true)}
 function taille(){const l=innerWidth,h=innerHeight;dpr=Math.min(devicePixelRatio||1,2,Math.sqrt(4.6e6/(l*h)))*qualite;vue.width=Math.round(l*dpr);vue.height=Math.round(h*dpr);if(!M)return;
  const li=ecran=='libre',m=demo?{haut:0,bas:li&&l<=620?h*.6*dpr:0,gauche:li&&l>900?l*.3*dpr:0}:{haut:84*dpr,bas:(l<620?110:80)*dpr},c=Decor.cadrer(M.niv,vue.width,vue.height,dpr,m);if(demo&&l>700&&!li)c.cx-=vue.width*.14/c.Z;D=Decor.batir(M,c);borner()}
 function borner(){cam.z=Math.max(1,Math.min(3,cam.z));cam.x=Math.min(0,Math.max(vue.width*(1-cam.z),cam.x));cam.y=Math.min(0,Math.max(vue.height*(1-cam.z),cam.y))}
@@ -111,7 +113,7 @@ const pause=()=>{if(ecran=='jeu'&&!M.fini){montrer('pause');Sons.musique(false);
 function retour(){if(ecran=='jeu')pause();else if(ecran=='pause')reprendre();else if(ecran=='options')$('bRetour').click();else if(ecran=='niveaux'||ecran=='app')montrer('menu');else if(ecran=='libre'||ecran=='fin')auMenu();else return false;return true}
 // #app ouvre l'écran d'installation, sans jamais interrompre une partie
 function ouvrirAppli(){if(!Boutique.web||!demo)return;if(ecran=='libre')auMenu();montrer('app')}
-{const s=/Android/.test(navigator.userAgent)?'and':'win';document.querySelectorAll('#app [data-s]').forEach(e=>{e.style.order=e.dataset.s==s?0:1;if(e.tagName=='A'){e.classList.toggle('bleu',e.dataset.s==s);e.classList.toggle('blanc',e.dataset.s!=s)}});document.querySelector('#aides p:last-child').style.order=2} // le système du visiteur en premier
+{const s=/Android/.test(navigator.userAgent)?'and':'win';document.querySelectorAll('#app [data-s='+s+']').forEach(e=>e.parentNode.prepend(e));document.querySelectorAll('#telecharge a').forEach(e=>e.classList.add(e.dataset.s==s?'bleu':'blanc'))} // le système du visiteur en premier
 addEventListener('hashchange',()=>{if(location.hash=='#app')ouvrirAppli()});
 // e.code : position de la touche, donc chiffres sans Maj sur un clavier AZERTY
 addEventListener('keydown',e=>{if(e.repeat)return;if(e.code=='Escape'||e.code=='KeyP'){if(ecran!='fin')retour();return}
@@ -129,6 +131,7 @@ $('bEfface').onclick=e=>{const b=e.currentTarget;if(!b.dataset.sur){b.dataset.su
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();Sons.pause(true)}else Sons.pause(false)});
 let tR;addEventListener('resize',()=>{clearTimeout(tR);tR=setTimeout(taille,120)});
 Sons.volumeSons(S.vs/100);Sons.volumeMusique(S.vm/100);
-document.fonts.load('900 20px Overpass').catch(()=>{}).then(()=>{auMenu();if(location.hash=='#app')ouvrirAppli();requestAnimationFrame(image)});
+if(location.hash=='#app')ouvrirAppli(); // tout de suite, sans attendre la ville
+document.fonts.load('900 20px Overpass').catch(()=>{}).then(()=>{if(ecran=='app')fondMenu();else auMenu();requestAnimationFrame(image)});
 return{retour,textes,lancer,auMenu,ouvrirLibre,proche,montrer,avancer,toucher,siffler,get M(){return M},get D(){return D},get ecran(){return ecran},get S(){return S},ecranDe,get dpr(){return dpr},surveiller}})();
 window.Jeu=Jeu;

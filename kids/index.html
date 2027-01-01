@@ -4,12 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title data-titre="titrePage">Jeux pour enfants, gratuits et sans pub</title>
-<meta name="description" data-m="meta" content="Des jeux pour enfants à ouvrir sur téléphone : sans pub, sans compte et sans achat. Mèche Folle, un salon de coiffure, Pin-Pon Police, une chasse aux voleurs, et SOS Bobo, une ambulance en 3D.">
+<meta name="description" data-m="meta" content="Des jeux pour enfants à ouvrir sur téléphone : sans pub, sans compte et sans achat. Mèche Folle, un salon de coiffure, Pin-Pon Police, une chasse aux voleurs, SOS Bobo, une ambulance en 3D, et Plouf Pompiers, un camion de pompiers.">
 <meta property="og:title" content="Jeux pour enfants, gratuits et sans pub">
 <meta property="og:image" content="https://naiker03.github.io/kids/icone-192.png">
 <meta name="theme-color" content="#74cfc5">
 <link rel="icon" href="icone-192.png">
-<link rel="stylesheet" href="style.css?v=7">
+<link rel="stylesheet" href="style.css?v=8">
 </head>
 <body>
 <header class="mur">
@@ -21,6 +21,7 @@
   <a class="jouer" data-jeu href="https://naiker03.github.io/meche-folle/" data-t="jouer">Jouer à Mèche Folle</a>
   <a class="jouer bleu" data-jeu href="https://naiker03.github.io/pin-pon-police/" data-t="jouer2">Jouer à Pin-Pon Police</a>
   <a class="jouer rouge" data-jeu href="https://naiker03.github.io/sos-bobo/" data-t="jouer3">Jouer à SOS Bobo</a>
+  <a class="jouer vert" data-jeu href="https://naiker03.github.io/plouf-pompiers/" data-t="jouer4">Jouer à Plouf Pompiers</a>
  </div>
  <div class="outils" role="group" data-label="outils" aria-label="Outils"></div>
 </header>
@@ -58,14 +59,26 @@
   <a class="lien" href="#app" data-t="appL">Installer sur Android</a>
  </div>
 </section>
+<section class="jeu plouf" id="plouf-pompiers">
+ <div>
+  <h2 data-t="nom4">Plouf Pompiers</h2>
+  <p data-t="plo1">De la fumée au bout de la rue ! Monte dans le camion, mets la sirène et suis les flèches jusqu'au feu.</p>
+  <p data-t="plo2">Glisse le doigt pour arroser les flammes qui font des grimaces. Tire l'échelle jusqu'au chat coincé dans l'arbre, et tends la toile pour ceux qui sautent.</p>
+  <p data-t="plo3">Les pièces gagnées servent à prendre une moto, un éléphant pompier ou un hélicoptère. Il y a même un dragon qui a le hoquet, et on ne peut jamais perdre.</p>
+  <a class="jouer" data-jeu href="https://naiker03.github.io/plouf-pompiers/" data-t="jouer4">Jouer à Plouf Pompiers</a>
+  <a class="lien" href="#app" data-t="appL">Installer sur Android</a>
+ </div>
+ <video id="film4" controls muted loop playsinline preload="none" width="960" height="540" poster="video/plouf.jpg" src="video/plouf.mp4" data-label="aFilm4" aria-label="Vidéo : des flammes éteintes et un chat sauvé dans Plouf Pompiers"></video>
+</section>
 <section class="appli" id="app">
  <div>
   <h2 data-t="app">Les applis Android</h2>
-  <p data-t="app1">Pour les parents : Mèche Folle, Pin-Pon Police et SOS Bobo existent aussi en applis. Elles sont gratuites, sans pub, et marchent sans internet.</p>
+  <p data-t="app1">Pour les parents : Mèche Folle, Pin-Pon Police, SOS Bobo et Plouf Pompiers existent aussi en applis. Elles sont gratuites, sans pub, et marchent sans internet.</p>
   <div class="applis">
    <div><img src="meche-icone.png" width="512" height="512" alt=""><a class="jouer rose" href="https://github.com/Naiker03/naiker03.github.io/releases/latest/download/Meche-Folle-Android.apk" data-t="appB0">Télécharger Mèche Folle 1.1</a></div>
    <div><img src="police-icone.png" width="512" height="512" alt=""><a class="jouer" href="https://github.com/Naiker03/naiker03.github.io/releases/latest/download/Pin-Pon-Police-Android.apk" data-t="appB">Télécharger Pin-Pon Police 1.3</a></div>
    <div><img src="sos-icone.png" width="512" height="512" alt=""><a class="jouer rouge" href="https://github.com/Naiker03/naiker03.github.io/releases/latest/download/SOS-Bobo-Android.apk" data-t="appB2">Télécharger SOS Bobo 1.1</a></div>
+   <div><img src="plouf-icone.png" width="512" height="512" alt=""><a class="jouer vert" href="https://github.com/Naiker03/naiker03.github.io/releases/latest/download/Plouf-Pompiers-Android.apk" data-t="appB3">Télécharger Plouf Pompiers 3.0</a></div>
   </div>
   <ol><li data-t="app2">Touchez le bouton, puis ouvrez le fichier téléchargé.</li><li data-t="app3">Android demande une autorisation, car les applis ne viennent pas du Play Store : acceptez pour votre navigateur.</li><li data-t="app4">Touchez « Installer ». Le jeu a son icône avec les autres applis.</li></ol>
   <p data-t="app5">Il faut Android 8 ou plus récent. La partie commencée sur le site ne suit pas dans l'appli, et les applis ne se mettent pas à jour toutes seules : revenez ici pour les nouvelles versions.</p>
@@ -75,7 +88,7 @@
 <section class="parents" id="parents">
  <div>
   <h2 data-t="par">Pour les parents</h2>
-  <p data-t="par1">Il n'y a ni publicité, ni achat, ni compte à créer. Les pièces de Pin-Pon Police et de SOS Bobo se gagnent en jouant. Les parties et les photos restent sur l'appareil, les jeux ne les envoient nulle part.</p>
+  <p data-t="par1">Il n'y a ni publicité, ni achat, ni compte à créer. Les pièces de Pin-Pon Police, de SOS Bobo et de Plouf Pompiers se gagnent en jouant. Les parties et les photos restent sur l'appareil, les jeux ne les envoient nulle part.</p>
   <p data-t="par2">Les jeux sont en français, en turc et en anglais. Ils sont faits pour le téléphone et la tablette, et se jouent aussi sur ordinateur.</p>
  </div>
  <div>
@@ -87,6 +100,6 @@
  </div>
 </section>
 </main>
-<script src="textes.js?v=9"></script><script src="cheveux.js"></script><script src="dessin.js"></script><script src="page.js?v=6"></script>
+<script src="textes.js?v=10"></script><script src="cheveux.js"></script><script src="dessin.js"></script><script src="page.js?v=7"></script>
 </body>
 </html>

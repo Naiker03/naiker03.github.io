@@ -20,7 +20,7 @@ cv.onpointermove=e=>{const[x,y]=lieu(e);regard=[borne((x-CX)/160,-1,1),borne((y-
 cv.onpointerup=cv.onpointercancel=()=>{doigt=null};
 new IntersectionObserver(([e])=>{visible=e.isIntersecting;if(visible)reveil()}).observe(cv);document.addEventListener('visibilitychange',()=>{if(!document.hidden)reveil()});
 // les vidéos des jeux 3D se lancent toutes seules quand on les voit, sauf si les animations sont coupées
-if(!calme)for(const v of[$('#film2'),$('#film3')])new IntersectionObserver(([e])=>{e.isIntersecting?v.play().catch(()=>{}):v.pause()},{threshold:.35}).observe(v);
+if(!calme)for(const v of[$('#film2'),$('#film3'),$('#film4')])new IntersectionObserver(([e])=>{e.isIntersecting?v.play().catch(()=>{}):v.pause()},{threshold:.35}).observe(v);
 // outils
 const BOUTONS=[['ciseaux','oCouper'],['pinceau','oPeindre'],['boucleur','oBoucler'],['style','oCoiffure'],['neuf','oNeuf']];
 function icone(b,f){const c=document.createElement('canvas');c.width=c.height=120;const x=c.getContext('2d');x.translate(60,60);x.scale(1.6,1.6);x.lineCap=x.lineJoin='round';f(x);b.replaceChildren(c)}

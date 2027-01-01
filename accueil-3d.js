@@ -1,7 +1,7 @@
-// Accueil : 8 227 cubes, un par base de la carte Top Force. Ils écrivent le nom, puis se rassemblent en chaque projet.
+// Accueil : 8 227 cubes. Ils écrivent le nom, puis se rassemblent en chaque projet.
 import {THREE,V,scene,camera,etat,lancer,entre,decaler,mix} from './fond3d.js';
 
-const carte=new Uint16Array(await (await fetch('3d/carte.bin')).arrayBuffer()),N=carte.length/2;
+const N=8227;
 await document.fonts.load('900 expanded 100px Archivo').catch(()=>{});
 let g=7;const alea=()=>{g=Math.imul(g^g>>>15,1|g)+0x6D2B79F5|0;let t=Math.imul(g^g>>>7,61|g);return((t^t>>>14)>>>0)/4294967296};
 const teinte=new THREE.Color(),lin=(h,f=1)=>{teinte.set(h);return[teinte.r*f,teinte.g*f,teinte.b*f]};
@@ -95,29 +95,12 @@ const formes=[
   for(let i=0;i<n;i++){const s=i*pas,a=s/R+Math.PI,y0=(i/n-.5)*6.3;for(let j=0;j<m;j++){const v=(j+.5)/m,bord=v<.2||v>.8,trou=bord&&(s%.44)<.2&&(v>.06&&v<.15||v>.85&&v<.94);if(trou)continue;
    const u=(s%1.75)/1.75;let c;if(bord||u<.07)c=[.035,.035,.045];else{const w=(v-.2)/.6,so=Math.hypot((u-.42)*1.75,(w-.5)*.9);c=so<.2?lin('#ffe2a8',1.6):w<.38?lin('#38265e'):lin(w<.62?'#ff7a3c':w<.82?'#d0497a':'#6a3a94')}
    r.push([Math.sin(a)*R,y0+(v-.5)*1.3,Math.cos(a)*R,...c,0])}}
-  return r},
- // 9. Carte Top Force : chaque cube est une vraie base, plus haute là où elles se serrent
- null,
- // 10. FPS zombies : ils arrivent
- pas=>{const r=[],os=[[0,2.3,.1,0,2.55,.16,.36,1],[0,2.62,.17,0,2.62,.17,.42,1],[0,1.55,.02,0,1.2,0,.55,1],[0,1.9,.04,0,1.9,.04,.5,1],[0,.55,0,0,.35,0,.42,2],
-   [-.68,1.85,.05,-.78,1.7,.95,.19,1],[-.78,1.7,.95,-.62,1.82,1.85,.16,2],[.68,1.85,.05,.85,1.45,.9,.19,1],[.85,1.45,.9,.68,1.4,1.75,.16,2],
-   [-.27,.2,0,-.36,-1.15,.6,.27,1],[-.36,-1.15,.6,-.36,-2.5,.3,.21,2],[-.36,-2.62,.35,-.36,-2.66,.75,.17,1],[.27,.2,0,.36,-1.2,-.1,.27,1],[.36,-1.2,-.1,.38,-2.35,-.9,.21,2],[.38,-2.55,-.85,.38,-2.62,-.5,.17,1]];
-  const un=(e,x0,z0,yaw,lum)=>{const q=pas/e,c=Math.cos(yaw),s=Math.sin(yaw);for(let x=-1.2;x<1.2;x+=q)for(let y=-2.9;y<3.1;y+=q)for(let z=-1.2;z<2.1;z+=q){let d=9,m=0;
-    for(const [ax,ay,az,bx,by,bz,ra,k] of os){const ux=bx-ax,uy=by-ay,uz=bz-az,l=ux*ux+uy*uy+uz*uz,t=l?Math.max(0,Math.min(1,((x-ax)*ux+(y-ay)*uy+(z-az)*uz)/l)):0,w=Math.hypot(x-ax-ux*t,y-ay-uy*t,z-az-uz*t)-ra;if(w<d){d=w;m=k}}
-    if(d>0||d<-q*1.25)continue;let k=m===1?[.2*lum,.52*lum,.09*lum]:[.09*lum,.13*lum,.08*lum];
-    if(z>.3&&y>2.55&&y<2.75&&Math.abs(Math.abs(x)-.16)<.1)k=[3*lum,.5*lum,.06];
-    const X=x*e,Z=z*e;r.push([X*c+Z*s+x0,y*e-(1-e)*2.9,Z*c-X*s+z0,...k,0])}};
-  un(1,0,.9,.12,1);un(.82,-2.75,-1.2,.35,.6);un(.8,2.8,-1.6,-.3,.6);un(.66,-1.45,-3.6,.1,.32);un(.64,1.6,-3.9,-.1,.32);return r}
+  return r}
 ];
 const melange=l=>{for(let i=l.length-1;i>0;i--){const j=alea()*(i+1)|0;[l[i],l[j]]=[l[j],l[i]]}return l};
 /** Cherche le plus petit pas qui tient dans N cubes ; les rares cubes en trop se posent sur d'autres. */
 function remplir(f){let a=.045,b=.3;for(let i=0;i<7;i++){const m=(a+b)/2;g=11;f(m).length>N?a=m:b=m}g=11;const l=melange(f(b));const n=l.length;while(l.length<N)l.push([...l[l.length%n]]);return{l,pas:b}}
-function base(){
- const E=8.6,cle=(x,y)=>(x/14|0)*100+(y/14|0),d=new Map(),l=[];for(let i=0;i<N;i++){const k=cle(carte[i*2],carte[i*2+1]);d.set(k,(d.get(k)||0)+1)}
- for(let i=0;i<N;i++){const x=carte[i*2],y=carte[i*2+1],n=Math.min(1,(d.get(cle(x,y))||1)/26);l.push([(x/1000-.5)*E,(y/1000-.5)*E,n*n*1.5,...lin('#0f7fd6').map((v,j)=>mix(v,[.25,1.5,1.25][j],n*n)),0])}
- return{l:melange(l),pas:.082};
-}
-const jeux=formes.map(f=>{const {l,pas}=f?remplir(f):base();
+const jeux=formes.map(f=>{const {l,pas}=remplir(f);
  // chaque cube garde à peu près sa place d'une forme à l'autre : le vol reste lisible
  const o=l.map(c=>[c[0]*.8+c[1]*.35+alea()*2.4,c]).sort((a,b)=>a[0]-b[0]),P=new Float32Array(N*4),C=new Float32Array(N*4);
  o.forEach(([,c],i)=>{P.set([c[0],c[1],c[2],pas*.9],i*4);C.set([c[3],c[4],c[5],c[6]],i*4)});return{p:new THREE.InstancedBufferAttribute(P,4),c:new THREE.InstancedBufferAttribute(C,4)}});
@@ -149,8 +132,8 @@ const degrade=()=>{const c=document.createElement('canvas');c.width=c.height=256
 const halo=new THREE.Mesh(new THREE.PlaneGeometry(44,30),new THREE.MeshBasicMaterial({map:degrade(),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));halo.position.z=-12;halo.renderOrder=-1;scene.add(halo);
 
 // ---- Une pose par projet : lumière, angle, taille et côté laissé au texte ----
-const LUM=['#ffb21e','#3d6bff','#ff5fa8','#1fc4b8','#17a86a','#ff5436','#b04dff','#ff9d0a','#ff6a00','#12c8b4','#6fdc2e'].map(c=>new THREE.Color(c));
-const lacet=[-.26,-.42,.62,-.2,.3,-.42,.5,-.22,.12,-.5,-.3],tangage=[.16,.12,.16,.08,.04,.2,.05,-.12,.1,-.98,.08],dist=[15.3,23,18,18.5,18,18.5,17.5,21,19.5,20,16.5],cote=[0,.21,-.21,.2,-.21,.21,-.21,.2,-.21,.21,-.21],large=[11.6,10,8.2,10.8,8.6,9,7.2,11.8,8,10.4,8];
+const LUM=['#ffb21e','#3d6bff','#ff5fa8','#1fc4b8','#17a86a','#ff5436','#b04dff','#ff9d0a','#ff6a00'].map(c=>new THREE.Color(c));
+const lacet=[-.26,-.42,.62,-.2,.3,-.42,.5,-.22,.12],tangage=[.16,.12,.16,.08,.04,.2,.05,-.12,.1],dist=[15.3,23,18,18.5,18,18.5,17.5,21,19.5],cote=[0,.21,-.21,.2,-.21,.21,-.21,.2,-.21],large=[11.6,10,8.2,10.8,8.6,9,7.2,11.8,8];
 const rayon=new THREE.Raycaster(),inv=new THREE.Matrix4(),c1=new THREE.Color();let paire=-1;
 function image(){
  const p=etat.p,i=Math.min(jeux.length-2,Math.floor(p)),t=etat.temps;
@@ -159,7 +142,6 @@ function image(){
  if(Math.round(p)===6){c1.setHSL((.76+t*.16)%1,1,.68);etat.lum.lerp(c1,1-Math.min(1,Math.abs(p-6)*2))}
  u.lum.value.copy(etat.lum);
  nuage.rotation.set(entre(tangage,p)+Math.sin(t*.4)*.03,entre(lacet,p)+Math.sin(t*.33)*.14+etat.tour,0,'XYZ');
- if(etat.p>8.5&&etat.p<9.5){const a=nuage.rotation.y;nuage.rotation.set(nuage.rotation.x,0,0);nuage.rotateZ(a)}
  const demi=Math.tan(Math.PI/12),asp=etat.L/etat.H,d=etat.etroit?entre(large,p)/(2*demi*Math.min(asp*.94,.8)):Math.max(entre(dist,p),entre(large,p)/(2*demi*asp*(p<.5?.86:.56)));
  camera.position.set(0,0,d);camera.lookAt(0,0,0);camera.updateMatrixWorld();decaler(etat.etroit?0:entre(cote,p),etat.etroit?mix(-.06,-.24,Math.min(1,p)):-.035);
  u.oeil.value.copy(camera.position);

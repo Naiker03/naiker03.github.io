@@ -122,3 +122,9 @@ dd{margin:4px 0 0;max-width:60ch;color:var(--doux)}
  .fonctions dl{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){.en3d #fond3d,#etiquettes{transition:none}}
+
+/* L'application Android */
+.telephone{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px 6vw;align-items:center;padding-block:12svh;background:linear-gradient(transparent,rgba(5,5,6,.82) 12%,rgba(5,5,6,.82) 88%,transparent)}
+.telephone>div{display:grid;gap:24px;justify-items:start;max-width:620px}.telephone p{margin:0}.telephone .aide{opacity:.85}
+.telephone img{width:auto;height:min(76svh,760px);border-radius:32px;border:8px solid #2b2d30;box-shadow:0 0 90px -20px var(--lum)}
+@media(max-width:800px){.telephone{grid-template-columns:minmax(0,1fr)}.telephone img{justify-self:center;height:auto;width:min(72vw,320px)}}

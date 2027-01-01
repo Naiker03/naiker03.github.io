@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fr" data-jeu="dernier-phare">
+<head>
+<meta charset="utf-8">
+<title>Le Dernier Phare</title>
+<meta name="description" content="Un phare, la nuit, et des ombres qui approchent. La lumière est la seule défense.">
+<meta property="og:title" content="Le Dernier Phare">
+<meta property="og:description" content="Un phare, la nuit, et des ombres qui approchent. La lumière est la seule défense.">
+<meta property="og:url" content="https://naiker03.github.io/dernier-phare/">
+<meta property="og:image" content="https://naiker03.github.io/dernier-phare/icone.png">
+<link rel="icon" type="image/png" href="icone.png?v=d6ade480">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="stylesheet" href="polices.css?v=8b6c349c">
+<link rel="stylesheet" href="style.css?v=c222873e">
+</head>
+<body>
+<canvas id="mer"></canvas>
+<div id="jeu" hidden>
+ <div id="haut"><div id="h-vie"></div><div id="milieu"><b id="h-nuit"></b><div id="barre"><i></i></div></div><div class="droite"><span class="sac"><svg viewBox="0 0 24 24" class="ecl"><path d="M12 2l7 9-7 11-7-11z"/></svg><b id="h-eclats"></b></span><button id="b-pause" data-al="pause"><i></i></button></div></div>
+ <p id="annonce" role="status"></p>
+ <p id="conseil" hidden></p>
+ <button id="b-corne" data-al="b_corne" tabindex="-1"><svg viewBox="0 0 24 24" class="ic"><path d="M3 10v5h4l9 5V5L7 10zM19 9c2 2 2 5 0 7"/></svg></button>
+</div>
+<div id="ecran"></div>
+<script src="langues.js?v=6f96543e"></script>
+<script src="commun.js?v=9ea8789c"></script>
+<script src="moteur.js?v=054549ed"></script>
+<script src="jeu.js?v=17d722cf"></script>
+</body>
+</html>

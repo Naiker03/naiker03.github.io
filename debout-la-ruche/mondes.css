@@ -1,0 +1,11 @@
+/* Fichier créé par appli/site.js */
+:root{color-scheme:light;--bg:#ffc931;--hill:#f39a12;--hill2:#dd7a08;--ink:#3a1726;--wax:#ee7a10;--waxl:#ffa63d;--waxd:#a34405;--honey:#fff5d8;--hd:#dfb765;--plum:#4b1d47;--plumd:#2a0d2b;--pink:#e8306b;--paper:#fff8e6}
+body[data-w="1"]{--bg:#cfb7f7;--hill:#a184e0;--hill2:#7a5bc2;--ink:#2b1745;--wax:#f59a16;--waxl:#ffc255;--waxd:#9c5205}
+body[data-w="2"]{--bg:#ff9c7c;--hill:#ea5f70;--hill2:#b93763;--ink:#3f1024;--wax:#ffc935;--waxl:#ffe384;--waxd:#b06a0a}
+body[data-w="3"]{color-scheme:dark;--bg:#2a2468;--hill:#1c1749;--hill2:#120e33;--ink:#fff0cf;--wax:#eda024;--waxl:#ffc861;--waxd:#8a4b08;--plum:#7a2f70;--plumd:#45163f;--pink:#ff6f9c}
+body[data-w="4"]{--bg:#62cdbd;--hill:#2c9c8b;--hill2:#176f66;--ink:#0b2f33;--wax:#f7a21a;--waxl:#ffca5e;--waxd:#985006}
+body[data-w="5"]{--bg:#b4dc74;--hill:#6bab4e;--hill2:#38753d;--ink:#17331a;--wax:#ef8416;--waxl:#ffb04f;--waxd:#8a4205}
+body[data-w="6"]{--bg:#ffc2d6;--hill:#ee86ac;--hill2:#c44d80;--ink:#471030;--wax:#ee7d12;--waxl:#ffad50;--waxd:#983f06}
+body[data-w="7"]{--bg:#c4e7f8;--hill:#84c0e2;--hill2:#4a8bbd;--ink:#12304f;--wax:#f08c1c;--waxl:#ffb95a;--waxd:#96500a}
+body[data-w="8"]{color-scheme:dark;--bg:#64202c;--hill:#43121e;--hill2:#2a0a14;--ink:#ffe8d2;--wax:#f0921c;--waxl:#ffc05c;--waxd:#8f3f06;--plum:#32122f;--plumd:#1d081c;--pink:#ff86a6}
+body[data-w="9"]{color-scheme:dark;--bg:#0e3b49;--hill:#0a2a38;--hill2:#061b26;--ink:#e4fbf2;--wax:#eda024;--waxl:#ffc861;--waxd:#8a4b08;--plum:#5b2a63;--plumd:#33133a;--pink:#ff7fa8}

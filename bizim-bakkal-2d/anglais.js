@@ -1,0 +1,33 @@
+// Version anglaise des textes de moteur.js. Les textes de l'interface sont dans jeu.js : Y('français','türkçe','English').
+window.EN={
+ prod:{ekmek:'bread',simit:'sesame ring',su:'water',gazoz:'lemonade',biskuvi:'biscuits',sakiz:'chewing gum',makarna:'pasta',cay:'tea',cekirdek:'sunflower seeds',seker:'sugar',salca:'tomato paste',yag:'oil',sut:'milk',yumurta:'eggs',yogurt:'yoghurt',ayran:'yoghurt drink',peynir:'white cheese',sucuk:'spicy sausage',domates:'tomatoes',gazete:'newspaper',deterjan:'detergent',kolonya:'cologne',dondurma:'ice cream',pide:'Ramadan bread',lokum:'Turkish delight'},
+ gens:{ayse:'Everyone’s auntie',kemal:'Retired, reads the paper here',elif:'Student, lives on pasta by month’s end',hasan:'Taxi driver, always in a rush',zeynep:'Doctor, always pays',cemal:'Bricklayer from the site next door',burak:'Football fan, promises a lot',nuri:'The neighbourhood headman, easily offended',derya:'Mother of three',mehmet:'9 years old, counts his coins',selin:'7 years old, sent by her mum'},
+ up:{
+  kasa:['Cash register','It shows the change to give: no more mental arithmetic.'],
+  epicerie:['Grocery shelf','New products: çekirdek, şeker, salça, yağ.'],
+  frais:['Display fridge','New products: milk, eggs, yoghurt, ayran, cheese, sucuk, tomatoes.'],
+  maison:['Household and press shelf','New products: newspaper, detergent, cologne.'],
+  glace:['Ice cream freezer','New product: dondurma. Children love it.'],
+  raf1:['Large shelves','Store up to 24 of each product instead of 14.'],
+  raf2:['Back storeroom','Store up to 40 of each product.'],
+  semaver:['Samovar','6 rounds of tea a day instead of 3.'],
+  radyo:['Old radio','Some music: customers lose patience more slowly.'],
+  tabela:['Illuminated sign','About 15% more customers.'],
+  pos:['Card terminal','More than half of customers pay by card, no change needed.'],
+  cirak:['An apprentice (çırak)','Fetches items for you. Wage: 120 ₺ a day.'],
+ },
+ jours:{
+  'Premier jour':['First day','The neighbourhood comes to see who took over the shop. A gentle day.'],
+  'Dimanche, petit-déjeuner':['Sunday breakfast','The whole street is making kahvaltı: bread, simit, eggs, cheese and sucuk go fast.'],
+  'Canicule':['Heatwave','38 degrees in the shade. Get water, cold drinks and ice cream ready.'],
+  'Pluie toute la journée':['Rain all day','Fewer people about, but everyone wants to warm up: tea, pasta, biscuits.'],
+  'Soir de derby':['Derby night','The neighbourhood is watching the match: gazoz and sunflower seeds, mostly in the evening.'],
+  'Ramazan':['Ramazan','A quiet day, then a rush before iftar. Order plenty of pide.'],
+  'Bayram':['Bayram','It’s the holiday! Turkish delight and cologne for visitors, chewing gum for the children.'],
+  'UCUZMAR ouvre en face':['UCUZMAR opens opposite','The supermarket chain is slashing prices. From now on, customers are less willing to pay more.'],
+  'Rentrée des classes':['Back to school','Children drop in before and after school: biscuits, chewing gum, water.'],
+  'Jour de paie':['Payday','Wages are in: a busy day, and debts paid back this morning.'],
+  'Dernier jour du mois':['Last day of the month','The last rent is due tonight. The whole neighbourhood is talking about your shop.'],
+  'Journée ordinaire':['An ordinary day','Nothing special: bread in the morning, the rest through the day.'],
+ },
+};

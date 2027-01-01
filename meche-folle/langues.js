@@ -1,0 +1,33 @@
+// Numéro affiché sur l'accueil et dans le nom de l'appli Android : l'augmenter ici, et seulement ici, à chaque nouvelle version.
+const VERSION='1.1';
+// Tous les textes du jeu, en trois langues. %1 = valeur. outils/test-langues.js vérifie qu'il ne manque rien.
+const LANGUES={fr:'Français',tr:'Türkçe',en:'English'};
+const TEXTES={
+fr:{titre:'Mèche Folle',jouer:'Ouvrir le salon',libre:'Coiffer librement',album:'Album photo',options:'Réglages',retour:'Retour',fermer:'Fermer',langue:'Langue',sons:'Bruits',musique:'Musique',oui:'Oui',non:'Non',
+ choisir:'Qui veux-tu coiffer ?',laver:'Laver',couper:'Couper',coiffer:'Coiffer',couleur:'Couleur',deco:'Décorer',
+ savon:'Shampoing',douche:'Douche',sechoir:'Sèche-cheveux',ciseaux:'Ciseaux',potion:'Potion qui fait pousser',brosse:'Brosse',boucleur:'Fer à boucler',lisseur:'Lisseur',
+ s_libre:'Cheveux lâchés',s_couettes:'Couettes',s_queue:'Queue de cheval',s_chignons:'Deux chignons',s_tresses:'Tresses',
+ annuler:'Annuler',photo:'Photo',prendre:'Prendre la photo',decor:'Décor %1',suivant:'Cliente suivante',encore:'Coiffer encore',accueil:'Accueil',bravo:'Magnifique !',gagne:'Cœurs gagnés : %1',cadeau:'Nouveau dans le salon !',
+ v_propre:'Des cheveux bien propres et secs',v_couleur:'Cette couleur sur les cheveux',v_court:'Des cheveux courts',v_long:'Des cheveux très longs',v_boucles:'Des cheveux bouclés',v_lisse:'Des cheveux lisses',v_style:'Cette coiffure : %1',v_acc:'Cet accessoire : %1',
+ noeud:'nœud',etoile:'étoile',marguerite:'marguerite',papillon:'papillon',fraise:'fraise',lunettes:'lunettes',coeur:'cœur',couronne:'couronne',chat:'oreilles de chat',fleurs:'couronne de fleurs',arc:'arc-en-ciel',plume:'plume',
+ bloque:'Encore %1 cœurs pour l\'ouvrir',arcenciel:'Arc-en-ciel',naturel:'Couleur d\'origine',teinture:'Couleur %1',albumVide:'Tes photos viendront se ranger ici. Coiffe quelqu\'un, puis touche l\'appareil photo !',supprimer:'Jeter la photo',sur:'Jeter cette photo ?',tourne:'Tourne ton téléphone debout',poubelle:'Dépose ici pour enlever',coeurs:'Cœurs : %1',souhaits:'Souhaits',plein:'L\'album est plein : la plus vieille photo est partie.',installer:'Installer',ins1:'Dans Safari, touche le bouton Partager. Il est parfois rangé dans le menu avec trois points.',ins2:'Choisis « Sur l\'écran d\'accueil ».',ins3:'Touche « Ajouter ».',ins4:'Le jeu aura son icône et marchera aussi sans internet.'},
+tr:{titre:'Çılgın Saçlar',jouer:'Salonu aç',libre:'Serbest oyna',album:'Fotoğraf albümü',options:'Ayarlar',retour:'Geri',fermer:'Kapat',langue:'Dil',sons:'Sesler',musique:'Müzik',oui:'Açık',non:'Kapalı',
+ choisir:'Kimin saçını yapmak istersin?',laver:'Yıka',couper:'Kes',coiffer:'Şekil ver',couleur:'Boya',deco:'Süsle',
+ savon:'Şampuan',douche:'Duş',sechoir:'Saç kurutma makinesi',ciseaux:'Makas',potion:'Saç uzatan iksir',brosse:'Fırça',boucleur:'Saç maşası',lisseur:'Düzleştirici',
+ s_libre:'Açık saç',s_couettes:'İki kuyruk',s_queue:'At kuyruğu',s_chignons:'İki topuz',s_tresses:'Örgü',
+ annuler:'Geri al',photo:'Fotoğraf',prendre:'Fotoğraf çek',decor:'Arka plan %1',suivant:'Sıradaki müşteri',encore:'Devam et',accueil:'Ana sayfa',bravo:'Harika oldu!',gagne:'Kazanılan kalp: %1',cadeau:'Salonda yeni bir şey var!',
+ v_propre:'Tertemiz ve kuru saçlar',v_couleur:'Saçlar bu renk olsun',v_court:'Kısa saçlar',v_long:'Upuzun saçlar',v_boucles:'Kıvırcık saçlar',v_lisse:'Düz saçlar',v_style:'Bu saç modeli: %1',v_acc:'Bu süs: %1',
+ noeud:'fiyonk',etoile:'yıldız',marguerite:'papatya',papillon:'kelebek',fraise:'çilek',lunettes:'gözlük',coeur:'kalp',couronne:'taç',chat:'kedi kulakları',fleurs:'çiçek tacı',arc:'gökkuşağı',plume:'tüy',
+ bloque:'Açmak için %1 kalp daha topla',arcenciel:'Gökkuşağı',naturel:'Kendi rengi',teinture:'Renk %1',albumVide:'Fotoğrafların burada duracak. Birinin saçını yap, sonra fotoğraf makinesine dokun!',supprimer:'Fotoğrafı at',sur:'Bu fotoğraf atılsın mı?',tourne:'Telefonunu dik tut',poubelle:'Çıkarmak için buraya bırak',coeurs:'Kalpler: %1',souhaits:'İstekler',plein:'Albüm doldu: en eski fotoğraf silindi.',installer:'Yükle',ins1:'Safari’de Paylaş düğmesine dokun. Bazen üç noktalı menünün içindedir.',ins2:'“Ana Ekrana Ekle” seçeneğini seç.',ins3:'“Ekle” düğmesine dokun.',ins4:'Oyunun kendi simgesi olur ve internetsiz de çalışır.'},
+en:{titre:'Wild Locks',jouer:'Open the salon',libre:'Free styling',album:'Photo album',options:'Settings',retour:'Back',fermer:'Close',langue:'Language',sons:'Sounds',musique:'Music',oui:'On',non:'Off',
+ choisir:'Whose hair will you style?',laver:'Wash',couper:'Cut',coiffer:'Style',couleur:'Color',deco:'Decorate',
+ savon:'Shampoo',douche:'Shower',sechoir:'Hair dryer',ciseaux:'Scissors',potion:'Hair-growing potion',brosse:'Brush',boucleur:'Curling iron',lisseur:'Straightener',
+ s_libre:'Hair down',s_couettes:'Pigtails',s_queue:'Ponytail',s_chignons:'Two buns',s_tresses:'Braids',
+ annuler:'Undo',photo:'Photo',prendre:'Take the photo',decor:'Background %1',suivant:'Next customer',encore:'Keep styling',accueil:'Home',bravo:'Beautiful!',gagne:'Hearts earned: %1',cadeau:'New in the salon!',
+ v_propre:'Clean, dry hair',v_couleur:'This hair color',v_court:'Short hair',v_long:'Very long hair',v_boucles:'Curly hair',v_lisse:'Straight hair',v_style:'This hairstyle: %1',v_acc:'This accessory: %1',
+ noeud:'bow',etoile:'star',marguerite:'daisy',papillon:'butterfly',fraise:'strawberry',lunettes:'glasses',coeur:'heart',couronne:'crown',chat:'cat ears',fleurs:'flower crown',arc:'rainbow',plume:'feather',
+ bloque:'%1 more hearts to unlock',arcenciel:'Rainbow',naturel:'Original color',teinture:'Color %1',albumVide:'Your photos will be kept here. Style someone, then tap the camera!',supprimer:'Throw away photo',sur:'Throw this photo away?',tourne:'Hold your phone upright',poubelle:'Drop here to remove',coeurs:'Hearts: %1',souhaits:'Wishes',plein:'The album is full: the oldest photo was removed.',installer:'Install',ins1:'In Safari, tap the Share button. It may be inside the three-dot menu.',ins2:'Choose “Add to Home Screen”.',ins3:'Tap “Add”.',ins4:'The game gets its own icon and also works without internet.'}};
+let langue='en';
+const t=(cle,v)=>(TEXTES[langue][cle]??cle).replace('%1',v??'');
+function traduire(l){langue=l in TEXTES?l:'en';document.documentElement.lang=langue;document.title=t('titre')+' '+VERSION;document.getElementById('version').textContent=VERSION;document.querySelector('meta[name=apple-mobile-web-app-title]')?.setAttribute('content',t('titre'));
+  document.querySelectorAll('[data-t]').forEach(e=>e.textContent=t(e.dataset.t));document.querySelectorAll('[data-a]').forEach(e=>e.setAttribute('aria-label',t(e.dataset.a)))}

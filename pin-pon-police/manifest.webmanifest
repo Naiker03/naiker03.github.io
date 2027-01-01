@@ -1,0 +1,16 @@
+{
+  "name": "Pin-Pon Police",
+  "short_name": "Pin-Pon Police",
+  "description": "Jeu de police en 3D pour enfants, sans pub ni compte.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#1746d1",
+  "theme_color": "#1746d1",
+  "icons": [
+    { "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icones/masque-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

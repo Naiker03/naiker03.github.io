@@ -1,0 +1,47 @@
+*{box-sizing:border-box;min-width:0}
+body{margin:0;position:relative;min-height:100vh;background:var(--bg);color:var(--ink);font:600 17px/1.55 Nunito,system-ui,sans-serif;transition:background-color .35s;overflow-x:clip}
+h1,h2,dt,.choix b{font-family:"Lilita One",Nunito,system-ui,sans-serif;font-weight:400;line-height:1.05;text-wrap:balance}
+html[lang=tr] :is(h2,dt,.choix b,#legende b,li b){font-family:Nunito,system-ui,sans-serif;font-weight:800}
+p,h1,h2,dl,dd,ul{margin:0;padding:0}a{color:inherit}[hidden]{display:none!important}.defs{position:absolute}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.lu{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#sky{position:absolute;inset:auto 0 0;width:100%;height:330px;z-index:-1;overflow:visible;pointer-events:none}
+header,main,footer{width:min(1240px,100% - 40px);margin-inline:auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:20px;padding:26px 0 18px}header label{position:relative;flex:none}
+h1{font-size:clamp(34px,5.4vw,68px)}
+select{font:800 16px Nunito,system-ui,sans-serif;min-height:44px;padding:0 12px;border:0;border-radius:12px;background:var(--paper);color:#3a1726}
+/* fiche : grand écran, choix en alvéoles dessous, texte à côté */
+.fiche{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(0,1fr);gap:0 36px;align-items:start}
+.ecran{grid-column:1;background:var(--plumd);border-radius:18px;overflow:hidden;aspect-ratio:16/9;box-shadow:0 7px 0 var(--waxd)}
+.ecran>*{display:block;width:100%;height:100%;object-fit:cover}
+.cote{grid-column:2;grid-row:1/4}.pitch{font-size:clamp(19px,1.75vw,23px);line-height:1.42}
+.statut{margin-top:20px;padding:14px 16px;background:var(--plum);color:#fff;border-radius:14px}
+dl{display:grid}.cote dl{margin-top:22px;grid-template-columns:auto 1fr;gap:8px 16px;font-size:16px}.cote dt{font-size:17px;line-height:1.45}
+.choix{grid-column:1;display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:5px;margin-top:20px}
+.choix button{all:unset;cursor:pointer;position:relative;aspect-ratio:1/.866;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:var(--wax);display:grid;place-items:center}
+.choix img,.choix svg{position:absolute;inset:4px;width:calc(100% - 8px);height:calc(100% - 8px);object-fit:cover;clip-path:inherit}
+.choix svg{background:var(--c,var(--plum));color:#fff}
+.choix button[aria-pressed=true]{background:var(--ink)}.choix button[aria-pressed=true] :is(img,svg){inset:6px;width:calc(100% - 12px);height:calc(100% - 12px)}
+.choix button:focus-visible{background:var(--ink)}.choix button:focus-visible :is(img,svg){inset:9px;width:calc(100% - 18px);height:calc(100% - 18px)}
+#legende{grid-column:1;margin-top:12px;min-height:1.6em}#legende b{font:400 21px "Lilita One",Nunito,sans-serif;margin-right:10px}
+section+section{margin-top:76px}h2{font-size:clamp(28px,3.6vw,44px)}
+#indices{list-style:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:22px;margin-top:26px}
+#indices svg{display:block;width:min(100%,150px);overflow:visible;margin-bottom:12px}#indices text{font:400 26px "Lilita One",Nunito,sans-serif;text-anchor:middle;dominant-baseline:central}
+#indices b{display:block;font:400 21px/1.15 "Lilita One",Nunito,sans-serif;margin-bottom:5px}
+.logique{margin-top:32px;max-width:62ch;font-size:19px}
+.modes{background:var(--paper);color:#3a1726;border-radius:26px;padding:clamp(24px,4vw,46px)}
+.modes dl{grid-template-columns:minmax(150px,auto) 1fr;gap:14px 34px;margin-top:22px}.modes dt{font-size:23px}.modes dd{max-width:58ch}
+footer{display:flex;flex-wrap:wrap;gap:12px 40px;justify-content:space-between;align-items:center;margin-top:330px;padding:18px 24px;background:var(--plumd);color:#fff;border-radius:18px 18px 0 0;font-size:15px}footer p{max-width:64ch}footer a{display:inline-flex;align-items:center;min-height:44px}
+@media(max-width:960px){.fiche{grid-template-columns:minmax(0,1fr)}.cote{grid-column:1;grid-row:auto;margin-top:22px}#indices{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}}
+@media(max-width:600px){header,main,footer{width:calc(100% - 28px)}.choix{grid-template-columns:repeat(6,minmax(0,1fr))}#indices{grid-template-columns:1fr;gap:16px}#indices li{display:grid;grid-template-columns:84px 1fr;gap:0 16px;align-content:center}#indices svg{grid-row:1/3;margin:0}#indices b{align-self:end}.modes dl{grid-template-columns:1fr;gap:3px}.modes dd{margin-bottom:14px}section+section{margin-top:52px}}
+@media(prefers-reduced-motion:reduce){body{transition:none}}
+
+/* fenêtre #app */
+#app{width:min(880px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);margin:auto;padding:clamp(18px,3.4vw,38px);border:0;border-radius:26px;background:#fff5d8;color:#3a1726;font-size:16px;line-height:1.45;overflow:auto}
+#app::backdrop{background:#3a1726b3}
+#app header{width:auto;margin:0;padding:0;justify-content:flex-start;gap:14px}#app header img{flex:none;width:clamp(44px,7vw,64px);height:auto}#app h2{font-size:clamp(25px,4vw,42px)}
+#app .intro{margin-top:10px;font-size:clamp(16px,2vw,19px)}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:18px 34px;margin-top:22px}.duo section{margin:0;display:flex;flex-direction:column}.sys{font:400 20px/1.2 "Lilita One",Nunito,sans-serif}html[lang=tr] .sys{font:800 18px/1.2 Nunito,sans-serif}
+.tel{display:grid;place-items:center;min-height:54px;margin:9px 0 11px;padding:8px 14px;border-radius:14px;background:#fff;color:#4b1d47;box-shadow:inset 0 0 0 3px #4b1d47;font-weight:800;font-size:17px;line-height:1.2;text-align:center;text-decoration:none}.tel.un{background:#4b1d47;color:#fff}.tel:hover{text-decoration:underline}
+#app form{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:20px}#app button{min-height:44px;padding:0 22px;border:0;border-radius:12px;background:#f3dfa6;color:#3a1726;font:800 16px Nunito,system-ui,sans-serif;cursor:pointer}
+@media(max-width:600px){.duo{grid-template-columns:1fr;gap:14px;margin-top:14px}#app{font-size:14px;line-height:1.35;padding:16px;border-radius:20px}.tel{min-height:48px;margin:6px 0 7px}#app .intro{margin-top:6px;font-size:15px}#app form{margin-top:12px}.sys{font-size:18px}}

@@ -1,0 +1,16 @@
+{
+  "name": "SOS Bobo",
+  "short_name": "SOS Bobo",
+  "description": "Jeu d'ambulance en 3D pour enfants, sans pub ni compte.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "any",
+  "background_color": "#f0452f",
+  "theme_color": "#f0452f",
+  "icons": [
+    { "src": "icones/icone-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icones/icone-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icones/masque-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

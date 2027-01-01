@@ -1,0 +1,37 @@
+// Numéro affiché sur l'accueil et dans le nom de l'appli Android : l'augmenter ici, et seulement ici, à chaque nouvelle version.
+const VERSION='1.3';
+// Tous les textes du jeu, en trois langues. %1 = valeur. outils/test-langues.js vérifie qu'il ne manque rien.
+const LANGUES={fr:'Français',tr:'Türkçe',en:'English'};
+const TEXTES={
+fr:{auPoste:"Au commissariat !",plein:"C'est plein : au commissariat !",places:"Places",abord:"Voleurs à bord : %1",fouille:"Fouille-le : que cache-t-il ?",fouiller:"Fouiller cette cachette",sourire:"Souris… photo !",photo:"Prendre la photo",ferme:"En prison ! Ferme la porte",cle:"Fermer la cellule à clé",pardon:"Pardon !",hihi:"Hihi !",rendu:"On rend tout aux gens !",
+ titre:'Pin-Pon Police',jouer:'Jouer',garage:'Garage',balade:'Patrouille libre',options:'Réglages',fermer:'Fermer',langue:'Langue',sons:'Bruits',musique:'Musique',vibre:'Vibrations',oui:'Oui',non:'Non',retour:'Retour',pause:'Pause',reprendre:'Continuer',accueil:'Accueil',
+ police:'POLICE',banque:'BANQUE',mission:'Mission %1',attrape:'Attrape les voleurs !',astuce:'Approche-toi : le filet part tout seul !',astuceDoigt:'Glisse ton doigt pour conduire',astuceClavier:'Conduis avec les flèches ou la souris',astuceTurbo:'Sirène : tu vas plus vite !',ordre:'Patrouille : attrape tous ceux que tu vois !',
+ bravo:'Bravo !',gagne:'Argent gagné',attrapes:'Voleurs attrapés : %1',suivante:'Mission suivante',nouveau:'Nouvel endroit : %1',turbo:'Sirène turbo',
+ vehicules:'Véhicules',atelier:'Atelier',copains:'Copains',peinture:'Peinture',acheter:'Acheter',choisir:'Choisir',choisi:'C\'est le tien !',manque:'Il te manque %1 pièces',vitesse:'Vitesse',filet:'Filet',precedent:'Précédent',apres:'Suivant',complet:'Au maximum !',niveau:'Niveau %1',
+ v_voiture:'Voiture de police',v_quatre:'Tout-terrain',v_moto:'Moto',v_fourgon:'Fourgon',v_sport:'Bolide',v_monstre:'Camion géant',v_banane:'Bananomobile',v_soucoupe:'Soucoupe volante',
+ a_moteur:'Moteur plus rapide',a_filet:'Filet plus grand',a_turbo:'Sirène plus longue',c_chien:'Rex, chien policier',c_drone:'Bip, petit drone',d_chien:'Il court et arrête les voleurs',d_drone:'Il lance des filets avec toi',
+ p_bleu:'Bleu',p_rouge:'Rouge',p_vert:'Vert',p_rose:'Rose',p_orange:'Orange',p_violet:'Violet',p_noir:'Noir',p_or:'Or',
+ z_ville:'La ville',z_plage:'La plage',z_neige:'La neige',z_nuit:'La fête de nuit',ou:'Où veux-tu patrouiller ?',bloque:'Encore fermé : joue les missions',banane:'Oh, une banane !',encoreUn:'Il résiste ! Encore !',achete:'Super, c\'est à toi !',etoiles:'Étoiles : %1 sur 3',argent:'Argent : %1',
+ n_rayure:'Voleur rayé',n_sprint:'Coureur',n_buisson:'Faux buisson',n_trotti:'Voleur à trottinette',n_filou:'Lanceur de bananes',n_bolide:'Voleur en voiture',n_chef:'Le grand chef'},
+tr:{auPoste:"Haydi, karakola!",plein:"Yer kalmadı, karakola git!",places:"Koltuk",abord:"Araçtaki hırsız: %1",fouille:"Üstünü ara: ne saklıyor?",fouiller:"Burayı ara",sourire:"Gülümse… çekiyorum!",photo:"Fotoğrafı çek",ferme:"Hapse! Kapıyı kapat",cle:"Hücreyi kilitle",pardon:"Özür dilerim!",hihi:"Hihi!",rendu:"Çalınanlar sahiplerine dönüyor!",
+ titre:'Dadi Dadi Polis',jouer:'Oyna',garage:'Garaj',balade:'Serbest devriye',options:'Ayarlar',fermer:'Kapat',langue:'Dil',sons:'Sesler',musique:'Müzik',vibre:'Titreşim',oui:'Açık',non:'Kapalı',retour:'Geri',pause:'Mola',reprendre:'Devam et',accueil:'Ana sayfa',
+ police:'POLİS',banque:'BANKA',mission:'Görev %1',attrape:'Hırsızları yakala!',astuce:'Yaklaş, ağ kendiliğinden fırlar!',astuceDoigt:'Sürmek için parmağını kaydır',astuceClavier:'Ok tuşlarıyla ya da fareyle sür',astuceTurbo:'Siren: daha hızlı gidersin!',ordre:'Devriye: gördüğün herkesi yakala!',
+ bravo:'Aferin!',gagne:'Kazanılan para',attrapes:'Yakalanan hırsız: %1',suivante:'Sonraki görev',nouveau:'Yeni yer: %1',turbo:'Turbo siren',
+ vehicules:'Araçlar',atelier:'Atölye',copains:'Dostlar',peinture:'Boya',acheter:'Satın al',choisir:'Seç',choisi:'Bu senin!',manque:'%1 altın daha lazım',vitesse:'Hız',filet:'Ağ',precedent:'Önceki',apres:'Sonraki',complet:'En üst seviye!',niveau:'Seviye %1',
+ v_voiture:'Polis arabası',v_quatre:'Arazi aracı',v_moto:'Motosiklet',v_fourgon:'Polis minibüsü',v_sport:'Yarış arabası',v_monstre:'Dev kamyon',v_banane:'Muzmobil',v_soucoupe:'Uçan daire',
+ a_moteur:'Daha hızlı motor',a_filet:'Daha büyük ağ',a_turbo:'Daha uzun siren',c_chien:'Polis köpeği Reks',c_drone:'Minik dron Bip',d_chien:'Koşup hırsızları durdurur',d_drone:'Seninle birlikte ağ atar',
+ p_bleu:'Mavi',p_rouge:'Kırmızı',p_vert:'Yeşil',p_rose:'Pembe',p_orange:'Turuncu',p_violet:'Mor',p_noir:'Siyah',p_or:'Altın',
+ z_ville:'Şehir',z_plage:'Kumsal',z_neige:'Karlı kasaba',z_nuit:'Gece lunaparkı',ou:'Nerede devriye gezmek istersin?',bloque:'Henüz kapalı: görevleri oyna',banane:'Hop, muz kabuğu!',encoreUn:'Direniyor! Bir daha!',achete:'Harika, artık senin!',etoiles:'Yıldız: 3 üzerinden %1',argent:'Para: %1',
+ n_rayure:'Çizgili hırsız',n_sprint:'Koşucu',n_buisson:'Sahte çalı',n_trotti:'Scooterlı hırsız',n_filou:'Muz atan hırsız',n_bolide:'Arabalı hırsız',n_chef:'Büyük patron'},
+en:{auPoste:"To the police station!",plein:"All full: to the police station!",places:"Seats",abord:"Robbers on board: %1",fouille:"Search him: what is he hiding?",fouiller:"Search this spot",sourire:"Smile… photo!",photo:"Take the photo",ferme:"Off to jail! Close the door",cle:"Lock the cell",pardon:"I'm sorry!",hihi:"Hee hee!",rendu:"Everything goes back to its owners!",
+ titre:'Wee-Woo Police',jouer:'Play',garage:'Garage',balade:'Free patrol',options:'Settings',fermer:'Close',langue:'Language',sons:'Sounds',musique:'Music',vibre:'Vibration',oui:'On',non:'Off',retour:'Back',pause:'Break time',reprendre:'Keep going',accueil:'Home',
+ police:'POLICE',banque:'BANK',mission:'Mission %1',attrape:'Catch the robbers!',astuce:'Get close: the net flies by itself!',astuceDoigt:'Slide your finger to drive',astuceClavier:'Drive with the arrow keys or the mouse',astuceTurbo:'Siren: you go faster!',ordre:'Patrol: catch everyone you see!',
+ bravo:'Well done!',gagne:'Money earned',attrapes:'Robbers caught: %1',suivante:'Next mission',nouveau:'New place: %1',turbo:'Turbo siren',
+ vehicules:'Vehicles',atelier:'Workshop',copains:'Friends',peinture:'Paint',acheter:'Buy',choisir:'Choose',choisi:'This one is yours!',manque:'You need %1 more coins',vitesse:'Speed',filet:'Net',precedent:'Previous',apres:'Next',complet:'Fully upgraded!',niveau:'Level %1',
+ v_voiture:'Police car',v_quatre:'Off-roader',v_moto:'Motorbike',v_fourgon:'Police van',v_sport:'Racing car',v_monstre:'Monster truck',v_banane:'Bananamobile',v_soucoupe:'Flying saucer',
+ a_moteur:'Faster engine',a_filet:'Bigger net',a_turbo:'Longer siren',c_chien:'Rex the police dog',c_drone:'Beep the little drone',d_chien:'Runs ahead and stops robbers',d_drone:'Throws nets with you',
+ p_bleu:'Blue',p_rouge:'Red',p_vert:'Green',p_rose:'Pink',p_orange:'Orange',p_violet:'Purple',p_noir:'Black',p_or:'Gold',
+ z_ville:'The town',z_plage:'The beach',z_neige:'Snow town',z_nuit:'Night funfair',ou:'Where do you want to patrol?',bloque:'Still closed: play the missions',banane:'Oops, a banana!',encoreUn:'Not caught yet! Again!',achete:'Great, it\'s yours!',etoiles:'Stars: %1 out of 3',argent:'Money: %1',
+ n_rayure:'Stripy robber',n_sprint:'Runner',n_buisson:'Fake bush',n_trotti:'Scooter robber',n_filou:'Banana thrower',n_bolide:'Getaway driver',n_chef:'The big boss'}};
+let langue='en';
+const t=(k,v)=>(TEXTES[langue][k]??k).replace('%1',v),nombre=n=>n.toLocaleString(langue);

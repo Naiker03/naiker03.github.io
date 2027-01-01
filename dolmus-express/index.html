@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="fr" data-jeu="dolmus-express">
+<head>
+<meta charset="utf-8">
+<title>Dolmuş Express</title>
+<meta name="description" content="Un minibus, une ville turque en collines, et des clients pressés. Conduite arcade en 3D.">
+<meta property="og:title" content="Dolmuş Express">
+<meta property="og:description" content="Un minibus, une ville turque en collines, et des clients pressés. Conduite arcade en 3D.">
+<meta property="og:url" content="https://naiker03.github.io/dolmus-express/">
+<meta property="og:image" content="https://naiker03.github.io/dolmus-express/icone.png">
+<link rel="icon" type="image/png" href="icone.png?v=8eac7d61">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<link rel="stylesheet" href="polices.css?v=cb4c8788">
+<link rel="stylesheet" href="style.css?v=9013a493">
+</head>
+<body>
+<div id="vue"></div>
+<div id="jeu" hidden>
+ <div id="haut"><div class="pave"><b id="h-argent"></b><span id="h-but"></span></div><b id="h-temps"></b><div class="droite"><button id="b-pause" data-al="pause"><i></i></button><canvas id="mini" width="300" height="300"></canvas></div></div>
+ <ul id="bord"></ul>
+ <p id="h-pot"></p>
+ <div id="annonces" role="status"></div>
+ <p id="gros"></p>
+ <p id="conseil" hidden></p>
+ <div id="cadran"><b id="h-vit"></b><small>km/h</small><div id="jauge"><i></i></div></div>
+ <div id="tactile"><div class="tg"><button data-k="g" data-al="b_gauche"><svg viewBox="0 0 24 24"><path d="M15 4l-9 8 9 8z"/></svg></button><button data-k="d" data-al="b_droite"><svg viewBox="0 0 24 24"><path d="M9 4l9 8-9 8z"/></svg></button></div>
+ <div class="td"><button data-k="k" data-t="b_klaxon"></button><button data-k="t" class="tu" data-t="b_turbo"></button><button data-k="b" data-t="b_frein"></button><button data-k="s" class="de" data-t="b_derape"></button></div></div>
+</div>
+<div id="ecran"></div>
+<script src="langues.js?v=1e662605"></script>
+<script src="commun.js?v=9ea8789c"></script>
+<script src="three.min.js?v=170c6789"></script>
+<script src="monde.js?v=15dfda13"></script>
+<script src="jeu.js?v=0046abed"></script>
+</body>
+</html>

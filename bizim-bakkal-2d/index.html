@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Bizim Bakkal</title>
+<meta name="claude:search" content="Jeu de gestion en français, en turc et en anglais où l'on tient un bakkal, une épicerie de quartier à Istanbul. On commande au grossiste, on sert les clients au comptoir, on rend la monnaie, on note les crédits au carnet et on améliore la boutique pendant 28 jours. Illustré en turquoise, rouge et jaune. Simulation de magasin, tycoon, shop simulator, épicerie turque.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css?v=20261231040654">
+</head>
+<body>
+<header id="hud">
+  <div class="jour"><b id="h-jour"></b><span id="h-evt"></span></div>
+  <div class="heure"><b id="h-heure">08:00</b><div class="barre"><i id="h-barre"></i></div></div>
+  <div class="val" title="Caisse"><b id="h-cash"></b></div>
+  <div class="val rep" title="Réputation dans le quartier"><span id="h-coeur"></span><b id="h-rep"></b></div>
+  <nav>
+    <button id="b-pause" type="button">Pause</button>
+    <button id="b-titre" type="button">Menu</button>
+    <select id="b-lang" data-langue aria-label="Dil, langue, language"></select>
+    <button id="b-son" type="button"></button>
+    <button id="b-anim" type="button"></button>
+  </nav>
+</header>
+<main>
+  <section id="scene" aria-label="La boutique">
+    <div id="vitre"></div>
+    <div id="guir"></div>
+    <div id="deco"></div>
+    <button id="panier" type="button" data-g="panier" hidden></button>
+    <div id="gens"></div>
+    <div id="bulle" hidden></div>
+    <div id="auvent"></div>
+    <div id="comptoir">
+      <div id="deco2"></div>
+      <div id="taches"></div>
+      <button id="b-the" type="button" data-g="the"></button>
+      <button id="b-chat" type="button" aria-label="Caresser le chat"></button>
+      <button id="eponge" type="button" data-g="eponge" data-a="eponge"></button>
+      <button id="sac" type="button" data-g="sac" data-a="donner"></button>
+      <div id="tapis"></div>
+    </div>
+    <div id="lumiere"></div>
+    <div id="mains"></div>
+    <div id="flot"></div>
+    <button id="volet" type="button" data-g="volet" data-a="volet" hidden></button>
+    <p id="astuce" role="status" hidden></p>
+  </section>
+  <section id="cote" aria-label="Étagères et caisse"></section>
+</main>
+<div id="ecran"></div>
+<script src="moteur.js?v=20261231040654"></script>
+<script src="turc.js?v=20261231040654"></script>
+<script src="anglais.js?v=20261231040654"></script>
+<script src="produits.js?v=20261231040654"></script>
+<script src="dessins.js?v=20261231040654"></script>
+<script src="sons.js?v=20261231040654"></script>
+<script src="gestes.js?v=20261231040654"></script>
+<script src="plus.js?v=20261231040654"></script>
+<script src="boutique.js?v=20261231040654"></script>
+<script src="ecrans.js?v=20261231040654"></script>
+<script src="jeu.js?v=20261231040654"></script>
+</body>
+</html>

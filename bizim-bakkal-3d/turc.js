@@ -1,0 +1,32 @@
+// Version turque des textes de moteur.js. Les textes de l'interface sont dans jeu.js : Y('français','türkçe').
+window.TR={
+ gens:{ayse:'Bütün mahallenin teyzesi',kemal:'Emekli, gazetesini burada okur',elif:'Öğrenci, ay sonunu makarnayla getirir',hasan:'Hep acelesi olan taksi şoförü',zeynep:'Doktor, borç bırakmaz',cemal:'Yandaki inşaatın duvar ustası',burak:'Fanatik taraftar, çok söz verir',nuri:'Mahallenin muhtarı, çabuk alınır',derya:'Üç çocuk annesi',mehmet:'9 yaşında, bozukluklarını sayar',selin:'7 yaşında, annesi yollar'},
+ up:{
+  kasa:['Yazar kasa','Verilecek para üstünü gösterir, kafadan hesap biter.'],
+  epicerie:['Bakliyat ve gıda rafı','Yeni ürünler: çekirdek, şeker, salça, yağ.'],
+  frais:['Soğutucu dolap','Yeni ürünler: süt, yumurta, yoğurt, ayran, peynir, sucuk, domates.'],
+  maison:['Temizlik ve gazete rafı','Yeni ürünler: gazete, deterjan, kolonya.'],
+  glace:['Dondurma dolabı','Yeni ürün: dondurma. Çocuklar bayılır.'],
+  raf1:['Büyük raflar','Her üründen 14 yerine 24 adet saklarsın.'],
+  raf2:['Arka depo','Her üründen 40 adet saklarsın.'],
+  semaver:['Semaver','Günde 3 yerine 6 kez çay ikram edersin.'],
+  radyo:['Eski radyo','Müzik çalar, müşterilerin sabrı daha geç tükenir.'],
+  tabela:['Işıklı tabela','Yaklaşık %15 daha fazla müşteri gelir.'],
+  pos:['POS cihazı','Müşterilerin yarısından fazlası kartla öder, para üstü gerekmez.'],
+  cirak:['Çırak','Senin yerine ürün getirir. Yevmiyesi 120 ₺.'],
+ },
+ jours:{
+  'Premier jour':['İlk gün','Mahalle, dükkânı kimin devraldığını görmeye geliyor. Sakin bir gün.'],
+  'Dimanche, petit-déjeuner':['Pazar kahvaltısı','Bütün sokak kahvaltı hazırlıyor: ekmek, simit, yumurta, peynir ve sucuk çabuk biter.'],
+  'Canicule':['Sıcak hava dalgası','Gölgede 38 derece. Bol bol su, soğuk içecek ve dondurma hazırla.'],
+  'Pluie toute la journée':['Bütün gün yağmur','Gelen giden az, ama herkes ısınmak istiyor: çay, makarna, bisküvi.'],
+  'Soir de derby':['Derbi akşamı','Mahalle maç izliyor: gazoz ve çekirdek, özellikle akşam.'],
+  'Ramazan':['Ramazan','Gün sakin geçer, iftardan önce kalabalık basar. Bol pide sipariş et.'],
+  'Bayram':['Bayram','Bayram geldi! Misafirler için lokum ve kolonya, çocuklar için sakız.'],
+  'UCUZMAR ouvre en face':['Karşıya UCUZMAR açıldı','Zincir market fiyatları kırıyor. Müşteriler artık yüksek fiyata daha az katlanıyor.'],
+  'Rentrée des classes':['Okullar açılıyor','Çocuklar okuldan önce ve sonra uğruyor: bisküvi, sakız, su.'],
+  'Jour de paie':['Maaş günü','Maaşlar yattı: dükkân kalabalık, bu sabah borçlar ödeniyor.'],
+  'Dernier jour du mois':['Ayın son günü','Son kira bu akşam. Bütün mahalle dükkânını konuşuyor.'],
+  'Journée ordinaire':['Sıradan bir gün','Özel bir şey yok: sabah ekmek, gün boyu diğerleri.'],
+ },
+};

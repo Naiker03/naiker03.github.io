@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title data-t="titre">Wake the Hive : jeu de logique avec des abeilles</title>
+<meta name="description" data-m="meta" content="Un jeu de logique sur des hexagones : lisez les nombres, trouvez les abeilles endormies. En préparation pour Steam.">
+<meta property="og:title" content="Wake the Hive"><meta property="og:type" content="website"><meta property="og:image" content="https://naiker03.github.io/debout-la-ruche/img/partage.jpg"><meta name="theme-color" content="#ffc931">
+<link rel="icon" href="img/icone.png"><link rel="stylesheet" href="polices.css"><link rel="stylesheet" href="mondes.css"><link rel="stylesheet" href="style.css"></head>
+<body data-w="0">
+<svg width="0" height="0" class="defs" aria-hidden="true"><defs id="defs"></defs></svg>
+<svg id="sky" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax slice" aria-hidden="true"></svg>
+<header><h1 translate="no">Wake the Hive</h1><label><span class="lu" data-t="langue">Langue</span><select id="langue"></select></label></header>
+<main>
+ <section class="fiche">
+  <div class="ecran"><video id="video" controls playsinline preload="none" width="1280" height="720" poster="img/affiche-fr.webp" data-label="video" aria-label="Bande-annonce de Wake the Hive"></video><img id="photo" src="img/monde-0-fr.webp" loading="lazy" width="1280" height="720" alt="" hidden></div>
+  <div class="choix" id="choix" role="group" data-label="galerie" aria-label="Vidéo et captures"></div>
+  <p id="legende" aria-live="polite"></p>
+  <div class="cote">
+   <p class="pitch" data-t="pitch">Les abeilles dorment sous la cire. Les nombres disent combien se cachent autour d'eux. À vous de déduire où, et de réveiller toute la ruche.</p>
+   <p class="statut" data-t="statut">En préparation pour Steam. Le jeu n'est pas encore en vente.</p>
+   <dl><dt data-t="k1">Joueurs</dt><dd data-t="v1">Un joueur</dd><dt data-t="k2">Système</dt><dd data-t="v2">Windows 64 bits</dd><dt data-t="k3">Commandes</dt><dd data-t="v3">Souris, clavier ou manette</dd><dt data-t="k4">Langues</dt><dd data-t="v4">Français, anglais, turc, néerlandais, allemand, espagnol</dd></dl></div>
+ </section>
+ <section class="lire"><h2 data-t="lireT">Lire la ruche</h2>
+  <ul id="indices">
+   <li><b data-t="i1">Un nombre</b><span data-t="p1">Il compte les abeilles dans les six cases qui le touchent.</span></li>
+   <li><b data-t="i2">Des accolades</b><span data-t="p2">Ces abeilles se touchent toutes, à la file.</span></li>
+   <li><b data-t="i3">Des tirets</b><span data-t="p3">Il y a au moins une coupure entre ces abeilles.</span></li>
+   <li><b data-t="i4">Une éclaireuse</b><span data-t="p4">Elle compte les abeilles jusqu'à deux cases autour d'elle.</span></li>
+   <li><b data-t="i5">Un nombre pompette</b><span data-t="p5">Il se trompe toujours de 1 : ~3 veut dire 2 ou 4, jamais 3.</span></li></ul>
+  <p class="logique" data-t="logique">Chaque grille se résout par la logique. Il n'y a jamais besoin de deviner, et l'indice explique la déduction au lieu de donner seulement la réponse.</p></section>
+ <section class="modes"><h2 data-t="modesT">Quatre façons de jouer</h2>
+  <dl><dt data-t="m1">L'histoire</dt><dd data-t="d1">Mila, une petite éclaireuse, traverse 10 mondes et 90 niveaux pour retrouver sa reine.</dd><dt data-t="m2">Niveau au hasard</dt><dd data-t="d2">Une grille neuve à chaque fois, en Facile, Moyen, Difficile ou Expert.</dd><dt data-t="m3">Défi du jour</dt><dd data-t="d3">Une grille par jour, la même pour tout le monde.</dd><dt data-t="m4">Chrono</dt><dd data-t="d4">90 secondes au départ. Chaque ruche réveillée rend du temps, chaque erreur en prend.</dd></dl></section>
+</main>
+<footer><p data-t="pied">Les dessins, les sons, les textes et le code ont été créés avec l'aide d'une IA. Le jeu n'en utilise aucune pendant la partie.</p><a href="https://naiker03.github.io/" data-t="autres">Voir les autres projets</a></footer>
+<script src="mondes.js"></script><script src="textes.js"></script><script src="page.js"></script>
+</body></html>

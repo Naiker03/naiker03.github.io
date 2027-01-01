@@ -65,14 +65,22 @@ const formes=[
  pas=>[['11','#1f5fd0'],['12','#d98a06'],['13','#d5291f'],['','#d5291f']].flatMap(([n,c],i)=>{const a=(1.5-i)*.27,x=(i-1.5)*1.85,y=-.32*(i-1.5)**2;
   return plaque(pas,4.4,5.4,o=>{o.rotate(a);arrondi(o,-1.25,-1.75,2.5,3.5,.32,'#f7efd9');o.fillStyle=c;if(n){texte(o,n,0,-.1,1.62);o.strokeStyle=c;o.lineWidth=.17;o.beginPath();o.arc(0,-.95,.3,0,7);o.stroke()}
    else{o.beginPath();for(let k=0;k<10;k++){const q=k*Math.PI/5+Math.PI/2,R=k%2?.36:.88;o.lineTo(Math.cos(q)*R,Math.sin(q)*R)}o.fill()}},{couches:4,x,y,z:i*.42-.6})}),
- // 5. RGB PC : un ventilateur et sa couronne de LED
+ // 5. Klaxon : un feu tricolore passe au vert, trois voitures attendent à son pied
+ pas=>{const noir=lin('#1b2540'),blanc=lin('#eef2f6'),route=lin('#39405a'),trottoir=lin('#8d94a8'),vitre=lin('#0e1830'),feux=[[1.5,[1.1,.07,.05]],[0,[1,.5,.04]],[-1.5,[.35,3.2,1.1]]];
+  const auto=(x0,z0,c)=>solide(pas,[2.3,1.1,1.15],(x,y,z)=>{const b=y<.02,l=b?1.08:.62-Math.max(0,y-.1)*.3;if(Math.abs(x+(b?0:.1))>l||Math.abs(z)>(b?.5:.43)||y>.46||y<-.42)return;for(const r of[-.66,.66])if(Math.hypot(x-r,y+.36)<.25&&Math.abs(z)>.28)return lin('#0c0e14');if(b&&x>1.08-pas*1.5&&Math.abs(z)>.22)return[3,2.6,1.7];return !b&&y<.34?vitre:lin(c)},[x0,-2.35,z0]);
+  return[...solide(pas,[2.5,4.9,1.3],(x,y,z)=>{const q=Math.hypot(Math.max(0,Math.abs(x)-.65),Math.max(0,Math.abs(y)-1.85));if(q>.5||Math.abs(z)>.5)return;if(z>.5-pas*1.3)for(const[h,c]of feux)if(Math.hypot(x,y-h)<.58)return c;return z>.5-pas*1.3&&q>.5-pas*1.3?blanc:noir},[-1.9,1.05,-.5]),
+   ...feux.flatMap(([h])=>solide(pas,[1.6,1.6,.5],(x,y,z)=>{const d=Math.hypot(x,y);return d>.6&&d<.6+pas*1.5&&y>.3&&Math.abs(z)<.16?noir:null},[-1.9,1.05+h,.12])),
+   ...solide(pas,[.5,1.8,.5],(x,y,z)=>Math.hypot(x,z)<.17&&Math.abs(y)<.8?blanc:null,[-1.9,-2.1,-.5]),
+   ...solide(pas,[8.4,.5,4.6],(x,y,z)=>{if(Math.abs(y)>.14||Math.abs(x)>4.1||Math.abs(z)>2.2)return;if(z<-.05)return y>-.02?trottoir:route;return y>.14-pas*1.2&&(Math.abs(z-1.1)<.06&&((x+9)%1)>.45||Math.abs(x+.55)<.14)?blanc:route},[0,-2.95,0]),
+   ...auto(-2,.5,'#e8452f'),...auto(1.3,1.65,'#ffc128'),...auto(3.1,.5,'#2f7fe8')]},
+ // 6. RGB PC : un ventilateur et sa couronne de LED
  pas=>{const r=plaque(pas,6.4,6.4,o=>{arrondi(o,-3.2,-3.2,6.4,6.4,.6,'#4a4e57');o.globalCompositeOperation='destination-out';rond(o,0,0,2.92,'#000');o.globalCompositeOperation='source-over';for(const x of [-1,1])for(const y of [-1,1])rond(o,x*2.75,y*2.75,.2,'#15161a')},{couches:5,z:.3});
   const c=Math.ceil(2.9/pas);for(let i=-c;i<=c;i++)for(let j=-c;j<=c;j++){const x=i*pas,y=j*pas,d=Math.hypot(x,y),a=Math.atan2(y,x),t=((a/6.2832+1)%1);
    if(d>2.42&&d<2.86)for(let n=0;n<3;n++)r.push([x,y,.42-n*pas,1,1,1,1+t]);
    else if(d<.72)for(let n=0;n<3;n++)r.push([x,y,.45-n*pas,.09,.095,.11,0]);
    else if(d<2.3){const q=((a/6.2832*7+d*.42)%1+1)%1;if(q<.68)for(let n=0;n<2;n++)r.push([x,y,.28-q*.75-n*pas,.2,.21,.24,0])}}
   return r},
- // 6. Wake the Hive : des alvéoles, des indices et des abeilles
+ // 7. Wake the Hive : des alvéoles, des indices et des abeilles
  pas=>{const r=[],R=1.02,hexa=(o,c,k=.94)=>{o.fillStyle=c;o.beginPath();for(let i=0;i<6;i++)o.lineTo(Math.cos(i*Math.PI/3)*R*k,Math.sin(i*Math.PI/3)*R*k);o.fill()};
   const cases=[];for(let q=-3;q<=3;q++)for(let s=-2;s<=2;s++){const y=(s+(q&1?.5:0))*R*1.732;if(Math.abs(q)*.95+Math.abs(y)*.72<3.9)cases.push([q*R*1.5,y])}
   const quoi=['m','2','a','m','m','a','3','m','1','m','a','m','m','2','a','m','4','m','a','m','m','1','m','a','m'];
@@ -81,16 +89,16 @@ const formes=[
    else if(k==='a'){r.push(...plaque(pas,2.1,2.1,o=>hexa(o,'#6b2f86'),{couches:2,x,y,z:0}),...plaque(pas,2.1,2.1,o=>{o.fillStyle='#e9f6ff';for(const s of [-1,1]){o.beginPath();o.ellipse(s*.22-.05,.52,.2,.34,-s*.4,0,7);o.fill()}},{couches:1,x,y,z:.42}),...plaque(pas,2.1,2.1,o=>{o.save();o.beginPath();o.ellipse(0,-.08,.62,.42,0,0,7);o.clip();o.fillStyle='#ffc72e';o.fillRect(-1,-1,2,2);o.fillStyle='#1b1014';for(const s of [-.42,-.05])o.fillRect(s,-1,.17,2);o.restore();rond(o,.4,.02,.07,'#1b1014')},{couches:4,x,y,z:.62,force:1.25}))}
    else r.push(...plaque(pas,2.1,2.1,o=>{hexa(o,'#fff1cc');o.fillStyle='#3b1530';texte(o,k,0,-.4,1.15)},{couches:2,x,y,z:0}))});
   return r},
- // 7. Lector Film : une pellicule autour du bouton lecture
+ // 8. Lector Film : une pellicule autour du bouton lecture
  pas=>{const r=plaque(pas,4,4,o=>{o.fillStyle='#ff8a00';o.strokeStyle='#ff8a00';o.lineWidth=.4;o.lineJoin='round';o.beginPath();o.moveTo(-.95,1.2);o.lineTo(1.35,0);o.lineTo(-.95,-1.2);o.closePath();o.fill();o.stroke()},{couches:6,z:pas*3,force:1.35});
   const R=3.35,tours=2,L=2*Math.PI*R*tours,n=Math.round(L/pas),m=Math.round(1.3/pas);
   for(let i=0;i<n;i++){const s=i*pas,a=s/R+Math.PI,y0=(i/n-.5)*6.3;for(let j=0;j<m;j++){const v=(j+.5)/m,bord=v<.2||v>.8,trou=bord&&(s%.44)<.2&&(v>.06&&v<.15||v>.85&&v<.94);if(trou)continue;
    const u=(s%1.75)/1.75;let c;if(bord||u<.07)c=[.035,.035,.045];else{const w=(v-.2)/.6,so=Math.hypot((u-.42)*1.75,(w-.5)*.9);c=so<.2?lin('#ffe2a8',1.6):w<.38?lin('#38265e'):lin(w<.62?'#ff7a3c':w<.82?'#d0497a':'#6a3a94')}
    r.push([Math.sin(a)*R,y0+(v-.5)*1.3,Math.cos(a)*R,...c,0])}}
   return r},
- // 8. Carte Top Force : chaque cube est une vraie base, plus haute là où elles se serrent
+ // 9. Carte Top Force : chaque cube est une vraie base, plus haute là où elles se serrent
  null,
- // 9. FPS zombies : ils arrivent
+ // 10. FPS zombies : ils arrivent
  pas=>{const r=[],os=[[0,2.3,.1,0,2.55,.16,.36,1],[0,2.62,.17,0,2.62,.17,.42,1],[0,1.55,.02,0,1.2,0,.55,1],[0,1.9,.04,0,1.9,.04,.5,1],[0,.55,0,0,.35,0,.42,2],
    [-.68,1.85,.05,-.78,1.7,.95,.19,1],[-.78,1.7,.95,-.62,1.82,1.85,.16,2],[.68,1.85,.05,.85,1.45,.9,.19,1],[.85,1.45,.9,.68,1.4,1.75,.16,2],
    [-.27,.2,0,-.36,-1.15,.6,.27,1],[-.36,-1.15,.6,-.36,-2.5,.3,.21,2],[-.36,-2.62,.35,-.36,-2.66,.75,.17,1],[.27,.2,0,.36,-1.2,-.1,.27,1],[.36,-1.2,-.1,.38,-2.35,-.9,.21,2],[.38,-2.55,-.85,.38,-2.62,-.5,.17,1]];
@@ -141,17 +149,17 @@ const degrade=()=>{const c=document.createElement('canvas');c.width=c.height=256
 const halo=new THREE.Mesh(new THREE.PlaneGeometry(44,30),new THREE.MeshBasicMaterial({map:degrade(),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending}));halo.position.z=-12;halo.renderOrder=-1;scene.add(halo);
 
 // ---- Une pose par projet : lumière, angle, taille et côté laissé au texte ----
-const LUM=['#ffb21e','#3d6bff','#ff5fa8','#1fc4b8','#17a86a','#b04dff','#ff9d0a','#ff6a00','#12c8b4','#6fdc2e'].map(c=>new THREE.Color(c));
-const lacet=[-.26,-.42,.62,-.2,.3,-.5,.22,-.12,-.5,.3],tangage=[.16,.12,.16,.08,.04,.05,-.12,.1,-.98,.08],dist=[15.3,23,18,18.5,18,17.5,21,19.5,20,16.5],cote=[0,.21,-.21,.2,-.21,.21,-.2,.21,-.21,.21],large=[11.6,10,8.2,10.8,8.6,7.2,11.8,8,10.4,8];
+const LUM=['#ffb21e','#3d6bff','#ff5fa8','#1fc4b8','#17a86a','#ff5436','#b04dff','#ff9d0a','#ff6a00','#12c8b4','#6fdc2e'].map(c=>new THREE.Color(c));
+const lacet=[-.26,-.42,.62,-.2,.3,-.42,.5,-.22,.12,-.5,-.3],tangage=[.16,.12,.16,.08,.04,.2,.05,-.12,.1,-.98,.08],dist=[15.3,23,18,18.5,18,18.5,17.5,21,19.5,20,16.5],cote=[0,.21,-.21,.2,-.21,.21,-.21,.2,-.21,.21,-.21],large=[11.6,10,8.2,10.8,8.6,9,7.2,11.8,8,10.4,8];
 const rayon=new THREE.Raycaster(),inv=new THREE.Matrix4(),c1=new THREE.Color();let paire=-1;
 function image(){
  const p=etat.p,i=Math.min(jeux.length-2,Math.floor(p)),t=etat.temps;
  if(i!==paire){paire=i;geo.setAttribute('pa',jeux[i].p);geo.setAttribute('pb',jeux[i+1].p);geo.setAttribute('ca',jeux[i].c);geo.setAttribute('cb',jeux[i+1].c)}
  u.k.value=p-i;u.temps.value=t;etat.lum.copy(LUM[i]).lerp(LUM[i+1],p-i);
- if(Math.round(p)===5){c1.setHSL((.76+t*.16)%1,1,.68);etat.lum.lerp(c1,1-Math.min(1,Math.abs(p-5)*2))}
+ if(Math.round(p)===6){c1.setHSL((.76+t*.16)%1,1,.68);etat.lum.lerp(c1,1-Math.min(1,Math.abs(p-6)*2))}
  u.lum.value.copy(etat.lum);
  nuage.rotation.set(entre(tangage,p)+Math.sin(t*.4)*.03,entre(lacet,p)+Math.sin(t*.33)*.14+etat.tour,0,'XYZ');
- if(etat.p>7.5&&etat.p<8.5){const a=nuage.rotation.y;nuage.rotation.set(nuage.rotation.x,0,0);nuage.rotateZ(a)}
+ if(etat.p>8.5&&etat.p<9.5){const a=nuage.rotation.y;nuage.rotation.set(nuage.rotation.x,0,0);nuage.rotateZ(a)}
  const demi=Math.tan(Math.PI/12),asp=etat.L/etat.H,d=etat.etroit?entre(large,p)/(2*demi*Math.min(asp*.94,.8)):Math.max(entre(dist,p),entre(large,p)/(2*demi*asp*(p<.5?.86:.56)));
  camera.position.set(0,0,d);camera.lookAt(0,0,0);camera.updateMatrixWorld();decaler(etat.etroit?0:entre(cote,p),etat.etroit?mix(-.06,-.24,Math.min(1,p)):-.035);
  u.oeil.value.copy(camera.position);

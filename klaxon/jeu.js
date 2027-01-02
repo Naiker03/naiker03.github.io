@@ -223,10 +223,7 @@ if(location.hash=='#app')ouvrirAppli(); // tout de suite, sans attendre la ville
 textes(); // les boutons ont leur texte avant même l'arrivée de la police ; réseau lent : on n'attend pas plus d'une seconde et demie
 const pret=Promise.race([document.fonts.load('900 20px Overpass').catch(()=>{}),new Promise(r=>setTimeout(r,1500))]).then(()=>{if(M)return;if(ecran=='menu')auMenu();else fondMenu();avancer(.03)}),boucle=()=>requestAnimationFrame(image);
 // Animation Çay Studio (demarrage.js, fabriqué dans Autres/cay-studio), sauf pour un visiteur venu télécharger. La ville ne bouge qu'après.
-// L'animation Çay Studio attend l'accord de l'utilisateur : elle ne joue que si on ouvre index.html sur le PC, ni sur le site ni dans les applis.
-// Accord donné : mettre ESSAI_STUDIO à false, remettre demarrage.js dans index.html, appli/preparer.js et site_jeu.py.
-const ESSAI_STUDIO=true,studio=()=>CayStudio.demarrer({apres:pret,calme:!S.anim,son:S.vs>0,volume:S.vs/100*.75}).then(boucle);
-if(ecran=='app'||ESSAI_STUDIO&&(location.protocol!='file:'||window.PC||document.querySelector('meta[http-equiv=Content-Security-Policy]')))pret.then(boucle);
-else if(window.CayStudio)studio();else{const s=document.createElement('script');s.src='demarrage.js';s.onload=studio;s.onerror=()=>pret.then(boucle);document.head.append(s)}
+if(ecran=='app'||!window.CayStudio)pret.then(boucle);else CayStudio.demarrer({apres:pret,calme:!S.anim,son:S.vs>0,volume:S.vs/100*.75}).then(boucle);
+document.documentElement.classList.remove('attend');
 return{retour,textes,lancer,auMenu,ouvrirLibre,proche,montrer,avancer,toucher,siffler,get M(){return M},get D(){return D},get ecran(){return ecran},get S(){return S},ecranDe,get dpr(){return dpr},get cible(){return cible},get cam(){return cam},get leger(){return leger},get tuto(){return tuto},surveiller,zoomer}})();
 window.Jeu=Jeu;

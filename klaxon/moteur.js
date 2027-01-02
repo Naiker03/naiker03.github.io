@@ -27,24 +27,28 @@ function touche(A,la,wa,B,lb,wb,marge){const dx=B.x-A.x,dy=B.y-A.y;if(dx*dx+dy*d
  la=la/2+marge;wa=wa/2+marge;lb/=2;wb/=2;const ca=Math.cos(A.a),sa=Math.sin(A.a),cb=Math.cos(B.a),sb=Math.sin(B.a),c=Math.abs(ca*cb+sa*sb),s=Math.abs(ca*sb-sa*cb);
  return Math.abs(dx*ca+dy*sa)<la+lb*c+wb*s&&Math.abs(dy*ca-dx*sa)<wa+lb*s+wb*c&&Math.abs(dx*cb+dy*sb)<lb+la*c+wa*s&&Math.abs(dy*cb-dx*sb)<wb+la*s+wa*c}
 // Zone commune à deux trajets d'un carrefour, pour deux gabarits donnés : A la touche de a0 à a1, B de b0 à b1. null s'ils ne se gênent pas.
+// La réponse est la même vue de l'un ou de l'autre : sinon chacun peut croire que l'autre lui laisse la place.
 const PAS=.5,zones=new Map(),traces=new Map();
 function trace(d,m,l){const c=d+'/'+m+'/'+l;let t=traces.get(c);if(!t){const k=chemin({x:0,y:0},d,m);t=[];for(let s=0;s<=k.long+l+PAS;s+=PAS)t.push(posture(surChemin(k,s-l*.12),surChemin(k,s-l*.88)));traces.set(c,t)}return t}
 function zone(rel,v,mv,w,mw){const c=rel+'/'+mv+v.type+mw+w.type;let z=zones.get(c);if(z!==undefined)return z;
+ if(c>(4-rel)%4+'/'+mw+w.type+mv+v.type){const y=zone((4-rel)%4,w,mw,v,mv);z=y&&{a0:y.b0,a1:y.b1,b0:y.a0,b1:y.a1};zones.set(c,z);return z}
  const A=trace(0,mv,v.long),B=trace(rel,mw,w.long);let a0=1e9,a1=-1,b0=1e9,b1=-1;
  for(let i=0;i<A.length;i++)for(let j=0;j<B.length;j++)if(touche(A[i],v.long,v.larg,B[j],w.long,w.larg,.22)){if(i<a0)a0=i;if(i>a1)a1=i;if(j<b0)b0=j;if(j>b1)b1=j}
  z=a1<0?null:{a0:(a0-1)*PAS,a1:(a1+1)*PAS,b0:(b0-1)*PAS,b1:(b1+1)*PAS};zones.set(c,z);return z}
 
+// opt.aide : défaites de suite sur ce niveau (0 à 3). Chaque défaite rend les conducteurs plus patients et les pertes plus légères.
 function creer(niv,opt={}){
+ const aide=Math.max(0,Math.min(3,opt.aide|0)),PATIENCE=(niv.patience??1)*Math.pow(1.2,aide),PERTE=(niv.perte??1)*Math.pow(.7,aide);
  const rnd=hasard(opt.graine??niv.graine),bras=opt.bras||64,glisse=/pluie|orage|neige/.test(niv.theme)?.8:1;
  const nx=niv.xs.length,ny=niv.ys.length,C=[],voies=[],entrees=[];
- const M={niv,C,voies,entrees,V:[],P:[],temps:0,passes:0,fluides:0,chocs:0,causes:{},points:0,serie:0,serieMax:0,serieT:0,humeur:80,sifflet:0,ev:[],fini:null,bras,annonce:null};
+ const M={niv,C,voies,entrees,V:[],P:[],temps:0,passes:0,fluides:0,chocs:0,causes:{},points:0,serie:0,serieMax:0,serieT:0,humeur:80,sifflet:niv.sifflet?1:0,aide,ev:[],fini:null,bras,annonce:null};
  niv.ys.forEach((y,j)=>niv.xs.forEach((x,i)=>C.push({i:C.length,x,y,bras:[1,1,1,1],feux:[],ent:[],sor:[],k:{},voits:[],dedans:[],bloque:0})));
  for(const c of niv.coupe||[]){const[a,b]=c.split(':').map(Number);C[a].bras[b]=0}
  const voie=(x0,y0,d,long,de,vers)=>{const r=(d+1)%4,a=[x0+DX[r]*VOIE,y0+DY[r]*VOIE],v={id:voies.length,d,long,de,vers,voits:[],P:[a,[a[0]+DX[d]*long,a[1]+DY[d]*long]],S:[0,long]};voies.push(v);if(de)de.sor[d]=v;if(vers)vers.ent[d]=v;return v};
  C.forEach((c,n)=>{const i=n%nx,j=n/nx|0;for(let d=0;d<4;d++){if(!c.bras[d])continue;const a=i+DX[d],b=j+DY[d];
   if(a>=0&&a<nx&&b>=0&&b<ny){const e=C[b*nx+a];voie(c.x+DX[d]*ARRET,c.y+DY[d]*ARRET,d,Math.hypot(e.x-c.x,e.y-c.y)-2*ARRET,c,e)}
   else{voie(c.x+DX[d]*ARRET,c.y+DY[d]*ARRET,d,bras-ARRET,c,null);entrees.push(voie(c.x+DX[d]*bras,c.y+DY[d]*bras,(d+2)%4,bras-ARRET,null,c))}}});
- C.forEach((c,n)=>{const axe=((n%nx)+(n/nx|0))%2;for(let d=0;d<4;d++)if(c.ent[d]){c.feux[d]={etat:d%2==axe?'vert':'rouge',t:9};for(const m of[0,1,3])if(c.sor[(d+m)%4])c.k[d+'-'+m]=chemin(c,d,m)}});
+ C.forEach((c,n)=>{const axe=((n%nx)+(n/nx|0))%2;for(let d=0;d<4;d++)if(c.ent[d]){c.feux[d]={etat:!niv.rouge&&d%2==axe?'vert':'rouge',t:9};for(const m of[0,1,3])if(c.sor[(d+m)%4])c.k[d+'-'+m]=chemin(c,d,m)}});
  M.pos=(v,r)=>{const s=v.s-r;if(s<0&&v.avant)return surChemin(v.avant,v.avant.long+s);return surChemin(v.seg,s)};
  M.pose=v=>posture(M.pos(v,v.long*.12),M.pos(v,v.long*.88));
 
@@ -53,7 +57,7 @@ function creer(niv,opt={}){
   const p=[];for(const[m,w]of[[0,v.long>9?70:60],[1,22],[3,v.type=='ambulance'?8:16]])if(c.k[voie.d+'-'+m])p.push([m,w]);
   let r=rnd()*p.reduce((a,b)=>a+b[1],0);for(const[m,w]of p){r-=w;if(r<=0){v.m=m;return}}v.m=p[0][0]}
  let num=0,ticket=0;
- function naitre(type,voie){const T=TYPES[type];const v={id:num++,type,long:T.long,larg:T.larg,teinte:rnd()*997|0,vmax:11*T.v*(.94+rnd()*.12),v:9,s:0,seg:voie,avant:null,c:null,m:0,attente:0,patience:(type=='ambulance'?17:30)*(.85+rnd()*.3),furieux:false,enrage:0,arrete:false,accident:0,freine:false,age:0,cede:0,ticket:Infinity,dev:(rnd()-.5)*.5};
+ function naitre(type,voie){const T=TYPES[type];const v={id:num++,type,long:T.long,larg:T.larg,teinte:rnd()*997|0,vmax:11*T.v*(.94+rnd()*.12),v:9,s:0,seg:voie,avant:null,c:null,m:0,attente:0,patience:(type=='ambulance'?17:30)*PATIENCE*(.85+rnd()*.3),furieux:false,enrage:0,arrete:false,accident:0,freine:false,age:0,cede:0,ticket:Infinity,dev:(rnd()-.5)*.5};
   const q=voie.voits[voie.voits.length-1];if(q)v.v=Math.min(9,q.v+2);choisir(v,voie);voie.voits.push(v);M.V.push(v);return v}
  const placeEntree=e=>{const q=e.voits[e.voits.length-1];return!q||q.s-q.long>3.5};
  let dette=1.2,tAmbu=niv.ambu?niv.ambu*.6:Infinity;
@@ -65,7 +69,9 @@ function creer(niv,opt={}){
   if(M.annonce){M.annonce.t-=dt;if(M.annonce.t<=0&&placeEntree(M.annonce.e)){naitre('ambulance',M.annonce.e);M.annonce=null}}}
 
  const surPassage=(c,b)=>M.P.some(p=>p.c==c&&p.b==b&&p.etat==1);
- function humeur(x){M.humeur=Math.max(0,Math.min(100,M.humeur+x))}
+ // un niveau impossible à perdre garde toujours un fond de patience : la jauge ne reste pas vide
+ const FOND=niv.perdre===false&&niv.cible<Infinity?25:0;
+ function humeur(x){M.humeur=Math.max(FOND,Math.min(100,M.humeur+(x<0?x*PERTE:x)))}
  // quelques véhicules déjà en route au départ
  for(const e of entrees)if(rnd()<.7){const v=naitre(['citadine','berline','suv','taxi'][rnd()*4|0],e);v.s=8+rnd()*(e.long-26)}
 
@@ -90,6 +96,8 @@ function creer(niv,opt={}){
   if(pieton)return false;
   if(f==0)return v.furieux&&g<2.2&&v.enrage>1.2&&(v.engage=v.fonce=true);
   if(f==1&&v.v*v.v/(18*glisse)<=g-.2)return false;if(f==1)v.engage=true;
+  // feux basculés d'un coup : laisser passer celui d'en travers qui n'a pas pu freiner à l'orange et n'a pas encore franchi sa ligne
+  for(const L of c.ent){const w=L&&L.voits[0];if(w&&w.engage&&!w.fonce&&!w.accident&&(L.d-voie.d+4)%2&&M.couleur(c,L.d)!=2&&zone((L.d-voie.d+4)%4,v,v.m,w,w.m))return false}
   // on attend que le carrefour se vide de ceux qui n'ont plus le vert ; ceux qui ont le vert aussi, personne ne les attend
   for(const{v:w,s,k}of c.dedans){const rel=(k.d-voie.d+4)%4;if(!(rel%2)||w.accident||M.couleur(c,k.d)==2)continue;const z=zone(rel,v,v.m,w,k.m);if(z&&s<z.b1)return false}
   // politesse : laisser passer celui d'en face qui attend depuis longtemps pour tourner à gauche
@@ -131,11 +139,13 @@ function creer(niv,opt={}){
   if(v.furieux&&voie&&i==0)v.enrage+=dt}
 
  // ---- accidents : dès que deux carrosseries se touchent ----
+ // niveaux sévères : à partir du quatrième en une minute, ils coûtent deux fois et demie plus ; tout mettre au vert ne doit pas être une bonne façon de jouer
+ let recents=[];
  function accident(v,w,c,cause){const suite=v.accident||w.accident;for(const u of[v,w])if(!u.accident){const p=M.pose(u);u.accident=5;u.v=0;u.px=p.x;u.py=p.y}
-  c.bloque=5.2;M.serie=0;if(!suite){M.chocs++;M.causes[cause]=(M.causes[cause]||0)+1}humeur(suite?-6:-18);M.ev.push({n:'choc',x:(v.px+w.px)/2,y:(v.py+w.py)/2,c,cause,suite})}
+  c.bloque=5.2;M.serie=0;if(!suite){M.chocs++;M.causes[cause]=(M.causes[cause]||0)+1}if(!suite)recents=[...recents.filter(t=>M.temps-t<60),M.temps];humeur((suite?-6:-18)*(niv.severe&&recents.length>3?2.5:1));M.ev.push({n:'choc',x:(v.px+w.px)/2,y:(v.py+w.py)/2,c,cause,suite})}
  function chocs(c){const D=c.dedans;for(let i=0;i<D.length;i++)for(let j=i+1;j<D.length;j++){const A=D[i],B=D[j],v=A.v,w=B.v;if(v.accident&&w.accident)continue;
    if(!touche(M.pose(v),v.long,v.larg,M.pose(w),w.long,w.larg,-.12))continue;
-   accident(v,w,c,v.accident||w.accident?'suite':v.grille||w.grille?'grille':(A.k.d-B.k.d)%2?'verts':'inconnu')}}
+   accident(v,w,c,v.accident||w.accident?'suite':v.brule==c||w.brule==c?'grille':(A.k.d-B.k.d)%2?'verts':'inconnu')}}
  const recenser=c=>{c.dedans=c.voits.map(v=>({v,s:v.s,k:v.seg}));for(const L of c.sor)if(L)for(const v of L.voits)if(v.avant&&v.s<v.long+.3)c.dedans.push({v,s:v.avant.long+v.s,k:v.avant})};
 
  // ---- piétons : ils traversent une rue quand ses deux sens sont au rouge ----
@@ -156,8 +166,8 @@ function creer(niv,opt={}){
   for(const v of M.V)if(v.accident&&(v.accident-=dt)<=0){v.parti=true;M.ev.push({n:'remorque',x:v.px,y:v.py})}
   for(const L of voies){L.voits=L.voits.filter(v=>!v.parti);for(let i=0;i<L.voits.length;i++)if(!L.voits[i].accident)conduire(L.voits[i],i,L,null,dt);
    const v=L.voits[0];if(!v)continue;
-   if(L.vers&&v.s>=L.long){L.voits.shift();const c=L.vers,k=c.k[L.d+'-'+v.m];v.s-=L.long;v.avant=L;v.seg=k;v.cede=0;v.c=c;v.ticket=ticket++;c.voits.push(v);
-     if(M.couleur(c,L.d)==0&&(v.fonce||!v.engage)){v.grille=true;M.ev.push({n:'grille',v})}}
+   if(L.vers&&v.s>=L.long){L.voits.shift();const c=L.vers,k=c.k[L.d+'-'+v.m];v.s-=L.long;v.avant=L;v.seg=k;v.cede=0;v.c=c;v.ticket=ticket++;v.brule=null;c.voits.push(v);
+     if(M.couleur(c,L.d)==0&&(v.fonce||!v.engage)){v.grille=true;v.brule=c;M.ev.push({n:'grille',v})}}
    else if(!L.vers&&v.s-v.long>L.long+2){L.voits.shift();v.parti=true;M.passes++;M.points+=10;humeur(.35);M.sifflet=Math.min(1,M.sifflet+1/26);
      if(v.type=='ambulance'&&!v.furieux){M.points+=150;humeur(6);M.ev.push({n:'ambuOk',v})}}}
   for(const c of C){c.voits=c.voits.filter(v=>!v.parti);for(const v of c.voits)if(!v.accident)conduire(v,0,null,c,dt);

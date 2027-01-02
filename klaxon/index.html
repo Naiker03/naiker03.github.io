@@ -14,7 +14,8 @@
  <div class="plaque compte"><small data-t="passes"></small><b id="passes"></b></div>
  <div class="jauge" role="meter" aria-valuemin="0" aria-valuemax="100" data-a="humeur"><small data-t="humeur"></small><div class="rail"><i id="humeur"></i><s style="left:40%"></s><s style="left:70%"></s></div></div>
  <button id="bPause" class="rond" data-a="pause"><svg viewBox="0 0 24 24"><path d="M8 5v14M16 5v14"/></svg></button>
- <div id="serie"></div>
+ <div id="cote"><div id="plaquePoints"><small data-t="points"></small><b id="points"></b></div><div id="serie"></div></div>
+ <button id="bPaire" aria-pressed="false" data-a="paire"><svg viewBox="0 0 100 60" aria-hidden="true"><g class="f1"><rect x="36" y="2" width="28" height="56" rx="9"/><circle cx="50" cy="15" r="6.5"/><circle cx="50" cy="45" r="6.5"/></g><g class="f2"><rect x="14" y="2" width="28" height="56" rx="9"/><circle cx="28" cy="15" r="6.5"/><circle cx="28" cy="45" r="6.5"/><rect x="58" y="2" width="28" height="56" rx="9"/><circle cx="72" cy="15" r="6.5"/><circle cx="72" cy="45" r="6.5"/></g></svg><small id="tPaire"></small></button>
  <button id="bSifflet" data-a="sifflet"><svg viewBox="0 0 100 100"><circle class="fond" cx="50" cy="50" r="44"/><circle class="charge" cx="50" cy="50" r="44" pathLength="100"/><g class="dessin"><path d="M22 42h42v-9h9v12a19 19 0 1 1-34 9L22 52z"/><circle cx="56" cy="58" r="7"/></g></svg></button>
  <div id="bulle" role="status"></div>
 </div>
@@ -45,18 +46,19 @@
  <div class="ligne"><span data-t="langue"></span><div id="langues" class="choix"></div></div>
  <label class="ligne"><span data-t="sons"></span><input type="range" id="vs" min="0" max="100"></label>
  <label class="ligne"><span data-t="musique"></span><input type="range" id="vm" min="0" max="100"></label>
+ <div class="ligne"><span data-t="paire"></span><button class="bascule" id="oPaire"></button></div>
  <div class="ligne"><span data-t="anim"></span><button class="bascule" id="oAnim"></button></div>
  <div class="ligne"><span data-t="flou"></span><button class="bascule" id="oFlou"></button></div>
  <div class="ligne" id="lPC" hidden><button class="bascule" id="bPlein" data-t="plein"></button><button class="bascule" id="bQuitter" data-t="quitter"></button></div>
  <button class="lien" id="bChoixPub" data-t="choixPub" hidden></button>
  <button class="lien rouge" id="bEfface"></button></div></section>
 
-<section id="pause" class="ecran voile" hidden><div class="panneau"><header><h2 data-t="pause"></h2></header><p id="tObjectif"></p>
- <nav><button class="fleche bleu" id="bReprendre"><span data-t="reprendre"></span></button><button class="fleche blanc" id="bRecommencer"><span data-t="recommencer"></span></button><button class="fleche blanc" id="bOptions"><span data-t="options"></span></button><button class="fleche jaune" data-va="menu"><span data-t="menu"></span></button></nav></div></section>
+<section id="pause" class="ecran voile" hidden><div class="panneau"><header><h2 data-t="pause"></h2></header><p id="tObjectif"></p><p id="tClavier" hidden></p>
+ <nav><button class="fleche bleu" id="bReprendre"><span data-t="reprendre"></span></button><button class="fleche blanc" id="bRecommencer"><span data-t="recommencer"></span></button><button class="fleche blanc" id="bOptions"><span data-t="options"></span></button><button class="fleche blanc" data-va="menu"><span data-t="menu"></span></button></nav></div></section>
 
-<section id="fin" class="ecran voile" hidden><div class="panneau"><div id="etoiles"></div><h2 id="tFin"></h2><p id="tFin2"></p><div class="score"><small data-t="points"></small><b id="tPoints"></b></div>
+<section id="fin" class="ecran voile" hidden><div class="panneau"><div id="etoiles"></div><h2 id="tFin"></h2><p id="tFin2"></p><p id="tConseil"></p><p id="tAide" data-t="aide"></p><div class="score"><small data-t="points"></small><b id="tPoints"></b></div>
  <p id="tPub" role="status" hidden></p>
- <nav><button class="fleche bleu" id="bVideo" hidden><span data-t="videoPub"></span><small data-t="videoGain"></small></button><button class="fleche bleu" id="bSuivant"><span></span></button><button class="fleche blanc" id="bEncore"><span data-t="recommencer"></span></button><button class="fleche jaune" data-va="menu"><span data-t="menu"></span></button></nav></div></section>
+ <nav><button class="fleche bleu" id="bSuivant"><span></span></button><button class="fleche blanc" id="bEncore"><span data-t="recommencer"></span></button><button class="fleche jaune" id="bVideo" hidden><span data-t="videoPub"></span><small data-t="videoGain"></small></button><button class="fleche blanc" id="bFinMenu" data-va="menu"><span data-t="menu"></span></button></nav></div></section>
 
 <section id="app" class="ecran voile" hidden><div class="panneau"><header><h2 data-t="installer"></h2><button class="lien" data-va="menu" data-t="retour"></button></header><p id="tAppli"></p>
  <nav id="telecharge"><a class="fleche" data-s="win" href="https://github.com/Naiker03/naiker03.github.io/releases/latest/download/Klaxon-Windows.exe"><span translate="no">Windows</span><small data-t="winD"></small></a><a class="fleche" data-s="and" href="https://github.com/Naiker03/naiker03.github.io/releases/latest/download/Klaxon-Android.apk"><span translate="no">Android</span><small data-t="andD"></small></a></nav>
